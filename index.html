@@ -141,7 +141,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 @keyframes hov{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(2deg)}}
 .hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px max(4vw,18px) 60px;gap:34px;pointer-events:none}
 .hero-copy>*{pointer-events:auto}
-.hero h1{font-size:clamp(40px,5.9vw,90px);max-width:none;color:#fff;text-shadow:0 2px 30px rgba(30,8,60,.35);margin-top:8vh}
+.hero h1{font-size:clamp(40px,min(5.9vw,11vh),90px);max-width:none;color:#fff;text-shadow:0 3px 0 rgba(18,6,42,.25),0 4px 34px rgba(30,8,60,.6);margin-top:8vh}
 .hero h1 .w{display:inline-block;opacity:0;transform:translateY(28px);filter:blur(8px);animation:wIn .9s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes wIn{to{opacity:1;transform:none;filter:none}}
 .hero .meta{font-size:14px;color:#EADFFF;opacity:0;animation:wIn .8s 1.2s forwards}
@@ -163,34 +163,34 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .story{position:relative;height:300vh;background:#3A1770}
 .pin{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;
   background:radial-gradient(ellipse 80% 70% at 50% 40%,#7A3BBA 0%,#55228F 45%,#2C1060 100%)}
-.story .pod{position:absolute;top:52%;width:clamp(280px,33vw,500px);translate:-50% -50%;z-index:-1;transition:left 1.2s cubic-bezier(.6,0,.2,1),transform 1.2s cubic-bezier(.6,0,.2,1)}
+.story .pod{position:absolute;top:52%;width:clamp(240px,min(32vw,60vh),480px);translate:-50% -50%;z-index:-1;transition:left 1.2s cubic-bezier(.6,0,.2,1),transform 1.2s cubic-bezier(.6,0,.2,1),opacity .6s}
 .story .pod svg{width:100%;height:auto;overflow:visible;animation:hov 8s ease-in-out infinite}
 .beats{position:absolute;inset:0;pointer-events:none}
-.beat{position:absolute;top:50%;width:min(620px,86vw);translate:0 -50%;text-align:center;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s}
+.beat{position:absolute;top:50%;width:min(520px,40vw);text-shadow:0 2px 18px rgba(30,8,60,.55);translate:0 -50%;text-align:center;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s}
 .beat.on{opacity:1;transform:none;filter:none;pointer-events:auto}
-.beat.l{left:max(10vw,18px);text-align:left}.beat.r{right:max(10vw,18px);text-align:left}.beat.c{left:50%;top:64%;translate:-50% -50%}
-.beat h2{font-size:clamp(40px,4.8vw,76px);font-weight:600;letter-spacing:-.035em;line-height:1;margin-bottom:20px}
+.beat.l{left:max(7vw,18px);text-align:left}.beat.r{right:max(7vw,18px);text-align:left}.beat.c{width:min(640px,86vw)}.beat.c{left:50%;top:52%;translate:-50% -50%}.beat .mini{width:clamp(110px,19vh,180px);height:auto;overflow:visible;margin:0 auto 18px;animation:hov 7s ease-in-out infinite}
+.beat h2{font-size:clamp(34px,min(4.6vw,8vh),72px);font-weight:600;letter-spacing:-.035em;line-height:1;margin-bottom:20px}
 .beat p{font-size:clamp(18px,1.7vw,24px);color:#F0E8FF;line-height:1.45;max-width:30ch}.beat.c p{margin-inline:auto}
 .beat .src{margin-top:16px;color:#D8C8F6}
-.beat .big{font-size:clamp(64px,8vw,120px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--lime);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;margin-bottom:6px}
+.beat .big{font-size:clamp(56px,min(7.5vw,13vh),112px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--lime);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;margin-bottom:6px}
 .prog{position:absolute;left:50%;bottom:26px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(640px,80vw)}
 .segs{display:flex;gap:8px;width:100%}
 .segs i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
 .segs i b{display:block;height:100%;width:0;background:#fff}
 .skip{font-size:13px;color:#EADFFF;text-decoration:none;opacity:.85}
 .skip:hover{opacity:1;text-decoration:underline}
-@media(max-width:1000px){.beat.l,.beat.r,.beat.c{left:50%;right:auto;translate:-50% 0;top:53%;text-align:center}.beat p{margin-inline:auto}.story .pod{top:33%;left:50%!important;width:clamp(210px,36vw,320px)}.beat .big{font-size:clamp(56px,10vw,96px)}}
-@media(max-width:600px){.story .pod{top:28%}.beat.l,.beat.r,.beat.c{top:47%}.beat h2{font-size:34px;margin-bottom:14px}.beat p{font-size:17px}.beat .big{font-size:56px}.beat .src{margin-top:10px}}
+@media(max-width:1000px){.beat.l,.beat.r{left:50%;right:auto;translate:-50% 0;top:53%;text-align:center;width:min(600px,88vw)}.beat.c{top:50%}.beat p{margin-inline:auto}.story .pod{top:33%;left:50%!important;width:clamp(210px,36vw,320px)}.beat .big{font-size:clamp(56px,10vw,96px)}}
+@media(max-width:600px){.story .pod{top:32%}.beat.l,.beat.r{top:52%}.win-copy{padding:24px 58px!important}.win.c{width:calc(100% - 64px)!important}.win .arr.side{width:42px;height:42px}#prev{left:8px}#next{right:8px}.beat h2{font-size:34px;margin-bottom:14px}.beat p{font-size:17px}.beat .big{font-size:56px}.beat .src{margin-top:10px}}
 </style>
 <section class="story" id="story" aria-label="Why Creator Launchpad">
 <div class="pin">
 <svg class="scene" id="story-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-<div class="pod" id="story-pod" aria-hidden="true" style="left:65%"><svg viewBox="0 0 340 360"><use href="#pod"/></svg></div>
+<div class="pod" id="story-pod" aria-hidden="true" style="left:70%"><svg viewBox="0 0 340 360"><use href="#pod"/></svg></div>
 <div class="beats">
-<div class="beat l on" data-pod="65"><h2>Your audience is already here.</h2><p>They follow you for answers. Right now those answers live in your comments and DMs.</p></div>
-<div class="beat r" data-pod="34"><p class="big">8–10%</p><h2>Most creators rent their audience out.</h2><p>Only 8–10% of India’s 2–2.5 million active creators earn meaningfully, and about 90% of that money comes from brand deals.</p><p class="src">BCG, From Content to Commerce, 2025</p></div>
-<div class="beat l" data-pod="65"><h2>A product lets you own it.</h2><p>The question your followers ask every week can become an AI tool they use, and pay for. You don’t need to code to build it.</p></div>
-<div class="beat c" data-pod="50"><h2 style="font-size:clamp(44px,5vw,76px)">Creator Launchpad</h2><p>12 weeks with Airtribe. Build your AI product, then launch it to the audience you already have.</p><p class="src" style="margin-top:18px">Cohort 1 · starts 1 March 2027 · 50 seats</p></div>
+<div class="beat l on" data-pod="70"><h2>Your audience is already here.</h2><p>They follow you for answers. Right now those answers live in your comments and DMs.</p></div>
+<div class="beat r" data-pod="30"><p class="big">8–10%</p><h2>Most creators rent their audience out.</h2><p>Only 8–10% of India’s 2–2.5 million active creators earn meaningfully, and about 90% of that money comes from brand deals.</p><p class="src">BCG, From Content to Commerce, 2025</p></div>
+<div class="beat l" data-pod="70"><h2>A product lets you own it.</h2><p>The question your followers ask every week can become an AI tool they use, and pay for. You don’t need to code to build it.</p></div>
+<div class="beat c" data-pod="50"><svg class="mini" viewBox="0 0 340 360" aria-hidden="true"><use href="#pod"/></svg><h2 style="font-size:clamp(40px,min(5vw,9vh),76px)">Creator Launchpad</h2><p>12 weeks with Airtribe. Build your AI product, then launch it to the audience you already have.</p><p class="src" style="margin-top:18px">Cohort 1 · starts 1 March 2027 · 50 seats</p></div>
 </div>
 <div class="prog"><div class="segs" id="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><a class="skip" href="#how">Skip</a></div>
 </div>
@@ -198,14 +198,14 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 
 <!-- ============ COCKPIT: how the 12 weeks run ============ -->
 <style>
-.cockpit{position:relative;padding:120px 0 0;overflow:hidden;isolation:isolate;
+.cockpit{position:relative;padding:100px 0 0;overflow:hidden;isolation:isolate;
   background:linear-gradient(180deg,#D7B5F7 0%,#C49BF0 55%,#A97BE0 100%);color:var(--deep)}
 .cockpit::before{content:"";position:absolute;inset:0;z-index:-1;background:
   radial-gradient(circle at 50% 120%,rgba(40,10,80,.35),transparent 60%),
   repeating-linear-gradient(90deg,transparent 0 119px,rgba(18,6,42,.07) 119px 121px)}
-.ck-label{display:flex;justify-content:center;margin-bottom:52px}
+.ck-label{display:flex;justify-content:center;margin-bottom:40px}
 .ck-label span{background:var(--deep);color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-.windows{position:relative;height:clamp(420px,min(66vh,46vw),580px)}
+.windows{position:relative;height:clamp(320px,min(calc(100svh - 230px),46vw),580px)}
 .win{position:absolute;top:0;height:100%;border-radius:clamp(36px,4vw,64px);overflow:hidden;border:3px solid var(--ink);
   box-shadow:0 0 0 14px #E6CCFF,0 0 0 17px var(--ink),0 0 0 30px #CCA6F2,0 0 0 32px rgba(18,6,42,.35),inset 0 0 0 2px rgba(255,255,255,.25)}
 .win svg{position:absolute;inset:0;width:100%;height:100%}
@@ -214,9 +214,13 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .win.l{right:calc(50% + min(32vw,440px) + 64px);width:34vw}
 .win.r{left:calc(50% + min(32vw,440px) + 64px);width:34vw}
 .win.l,.win.r{filter:saturate(.9) brightness(.92)}
-.win-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:32px 28px;color:#fff;z-index:3}
+.win-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:32px 84px;color:#fff;z-index:3}
 .win-copy .wk{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
-.win-copy h2{font-size:clamp(48px,6.4vw,100px);letter-spacing:-.045em;text-shadow:0 4px 30px rgba(20,6,50,.35);margin-top:4px}
+.win-copy h2{font-size:clamp(44px,min(6.4vw,12vh),100px);letter-spacing:-.045em;text-shadow:0 3px 0 rgba(18,6,42,.3),0 6px 40px rgba(18,6,42,.55);margin-top:4px}
+.win-copy .wk,.win-copy .sub{text-shadow:0 1px 2px rgba(18,6,42,.7),0 2px 14px rgba(18,6,42,.75)}
+.win .arr.side{position:absolute;top:50%;translate:0 -50%;z-index:5;background:rgba(22,9,35,.82);border:1.5px solid rgba(255,255,255,.2);width:52px;height:52px;border-radius:14px}
+.win .arr.side:hover{background:#160923}
+#prev{left:18px}#next{right:18px}
 .win-copy .sub{font-size:clamp(15px,1.3vw,18px);max-width:48ch;margin:6px auto 0;opacity:.95}
 .win-copy .go{background:var(--deep);padding:0 22px;min-height:46px;border-radius:12px;font-size:15px}
 .detail{width:min(500px,100%);background:rgba(22,9,35,.86);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 22px;text-align:left;display:none}
@@ -240,7 +244,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .readout{display:flex;flex-direction:column;gap:9px;margin-top:14px;font-size:15px}
 .readout div{display:flex;justify-content:space-between;border-bottom:1px dashed #4A2D80;padding-bottom:7px}
 .readout b{color:var(--lime);font-weight:600}
-@media(max-width:900px){.win.l,.win.r{display:none}.win.c{width:calc(100% - 96px)}.windows{height:clamp(440px,72vw,560px)}.consoles{grid-template-columns:1fr}.consoles .cons:not(.mid){display:none}}
+@media(max-width:900px){.win.l,.win.r{display:none}.win.c{width:calc(100% - 96px)}.windows{height:clamp(360px,min(72vw,calc(100svh - 230px)),560px)}.consoles{grid-template-columns:1fr}.consoles .cons:not(.mid){display:none}}
 </style>
 <section class="cockpit" id="how" aria-labelledby="h-stage">
 <div class="ck-label"><span>How the 12 weeks run</span></div>
@@ -248,6 +252,8 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 <div class="win l" aria-hidden="true"><div class="layer" id="win-l"></div></div>
 <div class="win c">
   <div class="layer" id="win-c"></div>
+  <button class="arr side" type="button" id="prev" aria-label="Previous stage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  <button class="arr side" type="button" id="next" aria-label="Next stage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   <div class="win-copy">
     <div><p class="wk" id="st-wk">Weeks 1–2</p><h2 id="h-stage">Find It</h2><p class="sub" id="st-sub"></p></div>
     <div class="detail" id="detail" role="region" aria-live="polite"><ul id="st-list"></ul></div>
@@ -258,8 +264,8 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 </div>
 <div class="consoles">
 <div class="cons"><p class="lbl">Timeline</p><div class="weeks" id="weeks"></div><p class="src" style="margin-top:12px;color:#A893D4">Live sessions every week</p></div>
-<div class="cons mid"><p class="lbl" style="text-align:center">Swipe to explore the stages</p>
-  <div class="nav3"><button class="arr" type="button" id="prev" aria-label="Previous stage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="dots" id="dots" role="tablist" aria-label="Stages"></div><button class="arr" type="button" id="next" aria-label="Next stage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<div class="cons mid"><p class="lbl" style="text-align:center">Swipe or use the arrows to explore the stages</p>
+  <div class="nav3"><div class="dots" id="dots" role="tablist" aria-label="Stages"></div></div>
   <svg class="radar" viewBox="0 0 400 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="#5C3C96" stroke-width="1.5"><path d="M20 70a180 180 0 0 1 360 0"/><path d="M80 70a120 120 0 0 1 240 0"/><path d="M140 70a60 60 0 0 1 120 0"/><path d="M200 70V0M60 10l140 60M340 10L200 70"/></g><circle id="blip" cx="200" cy="18" r="6" fill="#C4F27A" stroke="#12062A" stroke-width="1.5"/></svg>
 </div>
 <div class="cons"><p class="lbl">Cohort 1</p><div class="readout"><div><span>Starts</span><b>1 Mar 2027</b></div><div><span>Seats</span><b>50</b></div><div><span>Format</span><b>Live, weekly</b></div><div><span>You keep</span><b>Product, users, revenue</b></div></div></div>
@@ -718,7 +724,8 @@ function onStory() {
     beatNow = k;
     beats.forEach((b, i) => b.classList.toggle('on', i === k));
     sPod.style.left = beats[k].dataset.pod + '%';
-    sPod.style.transform = k === 3 ? (innerWidth <= 1000 ? 'translateY(-12%) scale(.62)' : 'translateY(-54%) scale(.42)') : `rotate(${k % 2 ? 8 : -6}deg)`;
+    sPod.style.opacity = k === 3 ? '0' : '1';
+    sPod.style.transform = `rotate(${k % 2 ? 8 : -6}deg)`;
   }
 }
 addEventListener('scroll', onStory, { passive: true }); onStory();

@@ -46,6 +46,7 @@ const decode = (s) => String(s || '')
 
 const MOBILE_UA = 'Instagram 219.0.0.12.117 Android (31/12; 480dpi; 1080x2400; samsung; SM-G991B; o1s; exynos2100; en_US; 346138365)';
 const notes = [];
+let DEBUG = false;
 const note = (step, status, extra) => notes.push({ step, status, ...(extra || {}) });
 
 // 1. Web profile JSON (desktop web headers, then the mobile app's headers)
@@ -66,6 +67,15 @@ async function fromWebJson(handle) {
     }
   }
   return null;
+}
+
+function peek(t) {
+  if (!DEBUG) return {};
+  const metas = (t.match(/<meta[^>]+(?:description|og:title)[^>]*>/gi) || []).slice(0, 4).map((m) => m.slice(0, 220));
+  const hits = [];
+  const re = /follower/gi; let m;
+  while ((m = re.exec(t)) && hits.length < 6) hits.push(t.slice(Math.max(0, m.index - 90), m.index + 60).replace(/\s+/g, ' '));
+  return { title: (t.match(/<title[^>]*>([^<]{0,140})/i) || [])[1], metas, hits };
 }
 
 function parseMetaText(handle, html) {
@@ -92,7 +102,7 @@ async function fromHtml(handle) {
     if (!r.ok) { note('html_' + name, r.status); continue; }
     const html = await r.text();
     const out = parseMetaText(handle, html);
-    note('html_' + name, r.status, { parsed: !!out, len: html.length });
+    note('html_' + name, r.status, { parsed: !!out, len: html.length, ...peek(html) });
     if (out) return { ...out, via: 'html_' + name };
   }
   return null;
@@ -114,7 +124,7 @@ async function fromReader(handle) {
       out = { handle, name: nm ? decode(nm[1]).trim() : '', followers: n, avatar: '' };
     }
   }
-  note('reader', r.status, { parsed: !!out, len: body.length });
+  note('reader', r.status, { parsed: !!out, len: body.length, ...peek(body) });
   return out ? { ...out, via: 'reader' } : null;
 }
 
@@ -138,6 +148,7 @@ export default async function handler(req, res) {
   const handle = String((req.query && req.query.handle) || '').trim().replace(/^@/, '').toLowerCase();
   if (!HANDLE.test(handle)) return res.status(400).json({ error: 'bad_handle' });
   const debug = req.query && req.query.debug === '1';
+  DEBUG = debug;
 
   for (const step of [fromWebJson, fromHtml, fromGraph, fromReader]) {
     let out = null;
