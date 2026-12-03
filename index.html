@@ -190,7 +190,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .skip:hover{opacity:1;text-decoration:underline}
 @media(max-width:1000px){.beat.l,.beat.r{left:50%;right:auto;translate:-50% 0;top:53%;text-align:center;width:min(600px,88vw);max-width:none}.beat.c{top:50%}.beat p{margin-inline:auto}.story .pod{top:33%;left:50%!important;width:clamp(210px,36vw,320px)}.beat .big{font-size:clamp(56px,10vw,96px)}}
 @media(max-height:560px){.story .pod{display:none}.beat.l,.beat.r,.beat.c{left:50%!important;right:auto!important;top:50%!important;translate:-50% -50%!important;width:min(640px,88vw)!important;text-align:center}.beat p{margin-inline:auto}.beat .mini{display:none}.beat h2{font-size:clamp(28px,8vh,44px)!important}.beat .big{font-size:clamp(44px,13vh,72px)!important}.prog{bottom:12px}.hero .pod{display:none}}
-@media(max-width:600px){.story .pod{top:29%;width:clamp(180px,50vw,250px)!important}.beat.l,.beat.r{top:47%}.prog{bottom:16px}.win-copy{padding:24px 22px 64px!important}.win.c{width:calc(100% - 64px)!important}.win .arr.side{width:42px!important;height:42px!important;top:auto!important;bottom:14px;translate:none!important}#prev{left:14px!important}#next{right:14px!important}.beat h2{font-size:31px;margin-bottom:12px}.beat p{font-size:16px}.beat .big{font-size:52px}.beat .src{margin-top:8px;font-size:12px}}
+@media(max-width:600px){.story .pod{top:29%;width:clamp(180px,50vw,250px)!important}.beat.l,.beat.r{top:47%}.prog{bottom:16px}.beat h2{font-size:31px;margin-bottom:12px}.beat p{font-size:16px}.beat .big{font-size:52px}.beat .src{margin-top:8px;font-size:12px}}
 </style>
 <section class="story" id="story" aria-label="Why Creator Launchpad">
 <div class="pin">
@@ -208,7 +208,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 
 <!-- ============ COCKPIT: how the 12 weeks run ============ -->
 <style>
-.cockpit{position:relative;padding:100px 0 0;overflow:hidden;isolation:isolate;
+.cockpit{position:relative;padding:100px 0 0;overflow:hidden;overflow:clip;isolation:isolate;
   background:linear-gradient(180deg,#D7B5F7 0%,#C49BF0 55%,#A97BE0 100%);color:var(--deep)}
 .cockpit::before{content:"";position:absolute;inset:0;z-index:-1;background:
   radial-gradient(circle at 50% 120%,rgba(40,10,80,.35),transparent 60%),
@@ -229,9 +229,9 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .win-copy .wk{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
 .win-copy h2{font-size:clamp(44px,min(6.4vw,12vh),140px);letter-spacing:-.045em;text-shadow:0 3px 0 rgba(18,6,42,.3),0 6px 40px rgba(18,6,42,.55);margin-top:4px}
 .win-copy .wk,.win-copy .sub{text-shadow:0 1px 2px rgba(18,6,42,.7),0 2px 14px rgba(18,6,42,.75)}
-.win .arr.side{position:absolute;top:50%;translate:0 -50%;z-index:5;background:rgba(22,9,35,.82);border:1.5px solid rgba(255,255,255,.2);width:52px;height:52px;border-radius:14px}
-.win .arr.side:hover{background:#160923}
-#prev{left:18px}#next{right:18px}
+.windows .arr.side{position:absolute;top:50%;translate:0 -50%;z-index:5;background:rgba(22,9,35,.82);border:1.5px solid rgba(255,255,255,.2);width:52px;height:52px;border-radius:14px}
+.windows .arr.side:hover{background:#160923}
+#prev{left:calc(50% - min(32vw,640px) + 18px)}#next{right:calc(50% - min(32vw,640px) + 18px)}
 .win-copy .sub{font-size:clamp(15px,min(1.3vw,2.2vh),24px);max-width:48ch;margin:6px auto 0;opacity:.95}
 .win-copy .go{background:var(--deep);padding:0 22px;min-height:46px;border-radius:12px;font-size:15px}
 .detail{width:min(500px,100%);background:rgba(22,9,35,.86);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 22px;text-align:left;display:none}
@@ -255,7 +255,8 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .readout{display:flex;flex-direction:column;gap:9px;margin-top:14px;font-size:15px}
 .readout div{display:flex;justify-content:space-between;border-bottom:1px dashed #4A2D80;padding-bottom:7px}
 .readout b{color:var(--lime);font-weight:600}
-@media(max-width:900px){.win.l,.win.r{display:none}.win.c{width:calc(100% - 96px)}.windows{height:clamp(360px,min(72vw,calc(100svh - 230px)),560px)}.consoles{grid-template-columns:1fr}.consoles .cons:not(.mid){display:none}}
+@media(max-width:900px){.win.l,.win.r{display:none}.win.c{width:calc(100% - 96px)}.windows{height:clamp(360px,min(72vw,calc(100svh - 230px)),560px)}.consoles{grid-template-columns:1fr}.consoles .cons:not(.mid){display:none}#prev{left:66px}#next{right:66px}}
+@media(max-width:600px){.windows{height:auto!important}.win.c{position:relative;left:auto;translate:none;margin:0 auto;width:calc(100% - 64px);height:auto;min-height:400px}.win-copy{position:relative;inset:auto;min-height:400px;padding:30px 34px;gap:18px}.windows .arr.side{width:40px;height:40px;border-radius:50%;background:#E6CCFF;border:2.5px solid var(--ink);color:var(--ink);box-shadow:0 0 0 3px #CCA6F2}.windows .arr.side:hover,.windows .arr.side:active{background:#fff}#prev{left:12px}#next{right:12px}}
 </style>
 <section class="cockpit" id="how" aria-labelledby="h-stage">
 <div class="ck-label"><span>How the 12 weeks run</span></div>
@@ -263,14 +264,14 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 <div class="win l" aria-hidden="true"><div class="layer" id="win-l"></div></div>
 <div class="win c">
   <div class="layer" id="win-c"></div>
-  <button class="arr side" type="button" id="prev" aria-label="Previous stage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-  <button class="arr side" type="button" id="next" aria-label="Next stage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   <div class="win-copy">
     <div><p class="wk" id="st-wk">Weeks 1–2</p><h2 id="h-stage">Find It</h2><p class="sub" id="st-sub"></p></div>
     <div class="detail" id="detail" role="region" aria-live="polite"><ul id="st-list"></ul></div>
     <button class="go" type="button" id="explore" aria-expanded="false" aria-controls="detail">Explore</button>
   </div>
 </div>
+<button class="arr side" type="button" id="prev" aria-label="Previous stage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+<button class="arr side" type="button" id="next" aria-label="Next stage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <div class="win r" aria-hidden="true"><div class="layer" id="win-r"></div></div>
 </div>
 <div class="consoles">
