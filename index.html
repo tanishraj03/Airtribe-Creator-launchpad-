@@ -320,9 +320,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 <style>
 #proof{background:#2A1159;padding:clamp(48px,6vw,80px) 0 clamp(36px,4vw,56px);position:relative;overflow:hidden}
 .marquee{position:relative;margin-top:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.mtrack{display:flex;gap:20px;width:max-content;padding:14px 0 22px;animation:mq 80s linear infinite}
-.marquee:hover .mtrack,.marquee:focus-within .mtrack{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(calc(-50% - 10px))}}
+.mtrack{display:flex;gap:20px;width:max-content;padding:14px 0 22px;will-change:transform;cursor:grab;touch-action:pan-y;user-select:none}
 .pc{width:clamp(300px,30vw,400px);flex:none;background:#24104A;border:2.5px solid var(--ink);border-radius:26px;box-shadow:inset 0 0 0 1.5px rgba(201,166,255,.12),0 8px 0 #0E0424;padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px;transition:transform .3s}
 .pc:hover{transform:translateY(-6px)}
 .pc-top{display:flex;align-items:center;gap:12px}
@@ -343,7 +341,6 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .stat2 b{font-size:28px;font-weight:600;color:var(--lime);letter-spacing:-.03em;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill;white-space:nowrap}
 .stat2 span{font-size:13px;color:#B8A5E0;line-height:1.35}
 .proof-src{font-size:12.5px;color:#8E7BB8;margin-top:6px}
-@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.mtrack{animation:none}}
 @media(max-width:600px){.pc{width:82vw}.chip2{display:none}}
 </style>
 <section id="proof" aria-labelledby="h-proof">
@@ -762,6 +759,26 @@ const pcard = (c, hidden) => `<article class="pc"${hidden ? ' aria-hidden="true"
   <div class="stat2"><b>${c.stat}</b><span>${c.statl}</span></div></article>`;
 const half = (h) => [0, 1].map((n) => PROOF.map((c) => pcard(c, h || n > 0)).join('')).join('');
 $('mtrack').innerHTML = half(false) + half(true);
+{ // Auto-scroll: steady drift, slower on hover, drag to move it yourself
+  const tr = $('mtrack'), box = tr.parentElement;
+  let x = 0, v = 55, want = 55, last = performance.now(), down = false, px = 0, seen = true;
+  new IntersectionObserver((e) => { seen = e[0].isIntersecting; }).observe(box);
+  box.addEventListener('pointerenter', () => { want = 18; }); box.addEventListener('pointerleave', () => { want = 55; down = false; });
+  tr.addEventListener('pointerdown', (e) => { down = true; px = e.clientX; tr.setPointerCapture(e.pointerId); });
+  tr.addEventListener('pointermove', (e) => { if (down) { x += e.clientX - px; px = e.clientX; } });
+  const up = () => { down = false; }; tr.addEventListener('pointerup', up); tr.addEventListener('pointercancel', up);
+  tr.querySelectorAll('img').forEach((i) => { i.draggable = false; });
+  const step = (t) => {
+    const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    v += (want - v) * 0.08;
+    if (seen && !down) x -= v * dt;
+    const halfW = (tr.scrollWidth + 20) / 2;
+    if (halfW > 0) { if (-x >= halfW) x += halfW; if (x > 0) x -= halfW; }
+    tr.style.transform = `translateX(${x.toFixed(1)}px)`;
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 // hero headline: split into words
 document.querySelectorAll('[data-words]').forEach((el) => {
   el.setAttribute('aria-label', el.textContent);
