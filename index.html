@@ -436,10 +436,10 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 <div class="left">
 <p class="eyebrow" style="color:#4A1F7A">Launch control</p>
 <h2 id="h-price">Find your launch price</h2>
-<p>Your price depends on how many followers you’ll launch to. Paste your Instagram profile and we’ll read your follower count.</p>
+<p>Your price depends on how many followers you’ll launch to. Enter your Instagram username and we’ll read your follower count.</p>
 <div class="fl2">
-<label for="ig">Your Instagram profile</label>
-<input class="in" id="ig" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="instagram.com/yourhandle" aria-describedby="ig-msg">
+<label for="ig">Your Instagram username</label>
+<input class="in" id="ig" type="text" inputmode="text" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="@yourusername" aria-describedby="ig-msg">
 <p class="msg" id="ig-msg" aria-live="polite"></p>
 <div class="row" id="fail" hidden><button class="go sm" type="button" id="retry">Try again<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></span></button><button class="linkbtn" type="button" id="showManual">Enter your follower count instead</button></div>
 </div>
@@ -451,7 +451,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 </div>
 <div class="screen" aria-live="polite">
 <svg class="scan" viewBox="0 0 320 320" aria-hidden="true"><g fill="none" stroke="#5C3C96" stroke-width="1.5"><circle cx="160" cy="160" r="150"/><circle cx="160" cy="160" r="105"/><circle cx="160" cy="160" r="60"/><path d="M10 160h300M160 10v300"/></g><path class="sweep" d="M160 160L160 10A150 150 0 0 1 290 85z" fill="#C4F27A" fill-opacity=".14"/></svg>
-<div class="idle" id="idle"><span class="lbl" id="idle-lbl">Waiting for a profile</span><p id="idle-txt">Your price appears here once we’ve read your profile.</p></div>
+<div class="idle" id="idle"><span class="lbl" id="idle-lbl">Waiting for a profile</span><p id="idle-txt">Your price appears here once you enter your username.</p></div>
 <div class="result" id="result" hidden>
 <div class="prof"><div class="ava" id="ava"></div><div><div class="pname" id="p-name"></div><div class="pmeta" id="p-meta"></div></div></div>
 <p class="count"><b id="p-count">0</b> followers</p>
@@ -486,7 +486,7 @@ details p{color:var(--soft);margin-top:10px;max-width:62ch}
 <div class="reveal"><p class="eyebrow">Before you launch</p><h2 id="h-faq" style="margin-top:16px">Questions</h2></div>
 <div class="reveal">
 <details><summary>Do I need to know how to code?</summary><p>No. You’ll build with AI app builders and tools, guided step by step in live sessions and by your mentor.</p></details>
-<details><summary>How is my follower count checked?</summary><p>Paste your profile link and we read your public follower count from Instagram. Your price for that tier shows up straight away.</p></details>
+<details><summary>How is my follower count checked?</summary><p>Enter your Instagram username and we read your public follower count. Your price for that tier shows up straight away.</p></details>
 <details><summary>Why does the price depend on followers?</summary><p>Your audience is who the product launches to, so the program is priced by audience size. Under 30K, you can join the waitlist for a later cohort.</p></details>
 <details><summary>Who owns what I build?</summary><p>You do: the product, its users and anything it earns.</p></details>
 <details><summary>When does it start?</summary><p>Cohort 1 starts on 1 March 2027 with 50 seats. Applications open in January.</p></details>
@@ -1024,7 +1024,7 @@ async function lookup(handle) {
     showResult();
   } else {
     profile = null;
-    msg($('ig-msg'), status === 404 ? 'We couldn’t find @' + handle + ' on Instagram. Check the link.' : 'Instagram didn’t respond just now. Try again in a moment.', 'err');
+    msg($('ig-msg'), status === 404 ? 'We couldn’t find @' + handle + ' on Instagram. Check the username.' : 'Instagram didn’t respond just now. Try again in a moment.', 'err');
     $('fail').hidden = false;
     idle('No signal', 'We couldn’t read this profile yet.', false);
   }
@@ -1042,10 +1042,10 @@ $('ig').addEventListener('input', () => {
   clearTimeout(timer); lookupId++;
   const p = parseHandle($('ig').value);
   profile = null; $('fail').hidden = true; $('manual').hidden = true;
-  idle('Waiting for a profile', 'Your price appears here once we’ve read your profile.', false);
+  idle('Waiting for a profile', 'Your price appears here once you enter your username.', false);
   if (p.status === 'empty') return msg($('ig-msg'), '');
-  if (p.status === 'post') return msg($('ig-msg'), 'That’s a post or reel. Paste your profile link instead.', 'err');
-  if (p.status === 'bad') return msg($('ig-msg'), 'That doesn’t look like an Instagram profile. Try instagram.com/yourhandle.', 'err');
+  if (p.status === 'post') return msg($('ig-msg'), 'That’s a post or reel. Enter your username instead.', 'err');
+  if (p.status === 'bad') return msg($('ig-msg'), 'That doesn’t look like an Instagram username. Try @yourusername.', 'err');
   msg($('ig-msg'), 'Found @' + p.handle, 'wait');
   timer = setTimeout(() => lookup(p.handle), 500);
 });
