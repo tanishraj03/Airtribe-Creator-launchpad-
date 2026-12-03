@@ -316,6 +316,44 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 </div>
 </section>
 
+<!-- ============ PROOF: creators who already built products ============ -->
+<style>
+#proof{background:#2A1159;padding:clamp(48px,6vw,80px) 0 clamp(36px,4vw,56px);position:relative;overflow:hidden}
+.marquee{position:relative;margin-top:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mtrack{display:flex;gap:20px;width:max-content;padding:14px 0 22px;animation:mq 80s linear infinite}
+.marquee:hover .mtrack,.marquee:focus-within .mtrack{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 10px))}}
+.pc{width:clamp(300px,30vw,400px);flex:none;background:#24104A;border:2.5px solid var(--ink);border-radius:26px;box-shadow:inset 0 0 0 1.5px rgba(201,166,255,.12),0 8px 0 #0E0424;padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px;transition:transform .3s}
+.pc:hover{transform:translateY(-6px)}
+.pc-top{display:flex;align-items:center;gap:12px}
+.mono{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:19px;color:var(--ink);border:2.5px solid var(--ink);flex:none;letter-spacing:-.02em}
+.pc-who b{display:block;font-size:17px;font-weight:600;color:#fff}
+.pc-who span{font-size:13px;color:#B8A5E0}
+.chip2{margin-left:auto;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink)}
+.prod{display:flex;align-items:center;gap:12px;background:#1B0B3A;border:1.5px solid #3A2370;border-radius:16px;padding:12px 14px}
+.prod svg{width:40px;height:40px;flex:none}
+.prod b{font-size:18px;font-weight:600;color:#fff;letter-spacing:-.01em;display:block}
+.prod small{font-size:12.5px;color:#A893D4}
+.pc p{color:#DCCFF5;font-size:15px;line-height:1.5}
+.pc .why{color:#CFC3EA}
+.pc .why strong{color:#fff;font-weight:600}
+.stat2{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-top:1.5px dashed #3A2370;padding-top:12px}
+.stat2 b{font-size:28px;font-weight:600;color:var(--lime);letter-spacing:-.03em;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill;white-space:nowrap}
+.stat2 span{font-size:13px;color:#B8A5E0;line-height:1.35}
+.proof-src{font-size:12.5px;color:#8E7BB8;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}.mtrack{animation:none}}
+@media(max-width:600px){.pc{width:82vw}.chip2{display:none}}
+</style>
+<section id="proof" aria-labelledby="h-proof">
+<div class="wrap">
+<div class="head2 reveal" style="margin-bottom:28px"><div><p class="eyebrow">Already happening</p><h2 id="h-proof" style="margin-top:16px">Creators who built for their audience</h2></div><p class="lead">The biggest creators have already turned what their followers ask into products. Creator Launchpad gives every creator with 30K+ followers the same path.</p></div>
+</div>
+<div class="marquee reveal" tabindex="0" aria-label="Creators who built products, scrolling">
+<div class="mtrack" id="mtrack"></div>
+</div>
+<div class="wrap"><p class="proof-src">Sources: Entrepreneur India (Aug 2026), CB Insights; Storyboard18 and Analytics India Magazine (Aug 2025); App Store listing for Level SuperMind; Google Play via AppBrain. Illustrations are ours; product names belong to their owners.</p></div>
+</section>
+
 <!-- ============ WHO + BUILD ============ -->
 <style>
 .crew{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -691,6 +729,37 @@ dust('price-scene', 51, 1600, 1000, [['r', 90, 130, 56, 'b', 'dark'], ['p', 1480
 (() => { const R = rng(61); let s = stars(R, 120, 1600, 700, 0.7) + surface(800, 2350, 1500, rng(9), true); s += flo('b', rock(220, 260, 50, R, 'dark')) + flo('c', rock(1380, 220, 64, R, 'dark')) + flo('', prism(380, 520, 28, 20, 12, 16, LIME)) + flo('d', prism(1220, 560, 60, 14, 10, -12, LILAC)) + flo('', gem(1460, 760, 46)); $('end-scene').innerHTML = layer(0.3, s); })();
 $('builds').innerHTML = BUILDS.map(([q, b, bg, c], i) => `<div class="bd reveal" style="background:${bg}"><svg viewBox="0 0 66 66" aria-hidden="true">${prism(14, 26, 26, 24, 14, i % 2 ? 10 : -8, c)}</svg><span class="q">${q}</span><b>${b}</b></div>`).join('');
 
+
+// ---------- Proof marquee ----------
+const PROOF = [
+  { ini: 'SH', bg: '#C4F27A', name: 'Sharan Hegde', who: 'Finance With Sharan', cat: 'Finance', cbg: '#C4F27A',
+    prod: '1% Club · AI CFO', sub: 'Personal finance', icon: LIME,
+    what: 'An AI CFO that reads your cash flow, net worth and holdings, and gives money guidance using 1% Club’s research.',
+    why: '<strong>Why:</strong> his followers learnt how money works. The next question was what to do with their own.',
+    stat: '₹150 Cr+', statl: '1% Club revenue in three years' },
+  { ini: 'DR', bg: '#C9C6FF', name: 'Dhruv Rathee', who: 'YouTube educator', cat: 'AI tools', cbg: '#C9C6FF',
+    prod: 'AI Fiesta', sub: 'AI super-app', icon: LILAC,
+    what: 'One ₹999 a month subscription to six top AI models side by side, with UPI payments.',
+    why: '<strong>Why:</strong> his audience wanted the best AI tools but couldn’t pay for six subscriptions.',
+    stat: '20,000+', statl: 'paying users in the first 36 hours' },
+  { ini: 'RA', bg: '#FF9E7A', name: 'Ranveer Allahbadia', who: 'BeerBiceps', cat: 'Wellness', cbg: '#FF9E7A',
+    prod: 'Level SuperMind', sub: 'Now Swa:aha', icon: PEACH,
+    what: 'A meditation and wellness app with guided sessions in major Indian languages, sold on subscription.',
+    why: '<strong>Why:</strong> his self-improvement audience wanted a daily habit, not just another episode.',
+    stat: 'Best App', statl: 'for Personal Growth, 2023, per its App Store listing' },
+  { ini: 'RR', bg: '#FFD66B', name: 'CA Rachana Ranade', who: 'Stock market educator', cat: 'Investing', cbg: '#FFD66B',
+    prod: 'CA Rachana Ranade app', sub: 'Stock market courses', icon: BUTTER,
+    what: 'Her own app with structured stock market courses, built for beginners with no finance background.',
+    why: '<strong>Why:</strong> viewers wanted the step-by-step version of what she explains on YouTube.',
+    stat: '100K+', statl: 'installs on Google Play' },
+];
+const pcard = (c, hidden) => `<article class="pc"${hidden ? ' aria-hidden="true"' : ''}>
+  <div class="pc-top"><div class="mono" style="background:${c.bg}">${c.ini}</div><div class="pc-who"><b>${c.name}</b><span>${c.who}</span></div><span class="chip2" style="background:${c.cbg}">${c.cat}</span></div>
+  <div class="prod"><svg viewBox="0 0 40 40" aria-hidden="true">${prism(6, 14, 18, 18, 10, 0, c.icon)}</svg><div><b>${c.prod}</b><small>${c.sub}</small></div></div>
+  <p>${c.what}</p><p class="why">${c.why}</p>
+  <div class="stat2"><b>${c.stat}</b><span>${c.statl}</span></div></article>`;
+const half = (h) => [0, 1].map((n) => PROOF.map((c) => pcard(c, h || n > 0)).join('')).join('');
+$('mtrack').innerHTML = half(false) + half(true);
 // hero headline: split into words
 document.querySelectorAll('[data-words]').forEach((el) => {
   el.setAttribute('aria-label', el.textContent);
