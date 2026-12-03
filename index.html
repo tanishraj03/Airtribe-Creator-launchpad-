@@ -832,9 +832,9 @@ async function lookup(handle) {
   $('ig-msg').append('Reading @' + handle + ' on Instagram…');
   idle('Scanning', 'Reading @' + handle + '’s followers…', true);
   let data = null, status = 0;
-  for (let attempt = 0; attempt < 2 && !data; attempt++) {
+  for (let attempt = 0; attempt < 1 && !data; attempt++) {
     try {
-      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 12000);
+      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 30000);
       const r = await fetch(FOLLOWERS_API + '?handle=' + encodeURIComponent(handle), { signal: ctl.signal, headers: { Accept: 'application/json' } });
       clearTimeout(to); status = r.status;
       if (r.ok && /json/.test(r.headers.get('content-type') || '')) { const j = await r.json(); if (Number.isFinite(j.followers)) data = j; }

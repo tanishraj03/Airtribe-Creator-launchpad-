@@ -44,90 +44,109 @@ const decode = (s) => String(s || '')
   .replace(/&#064;/g, '@').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;|&#x27;/g, "'")
   .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
 
-// 1. Web profile JSON
+const MOBILE_UA = 'Instagram 219.0.0.12.117 Android (31/12; 480dpi; 1080x2400; samsung; SM-G991B; o1s; exynos2100; en_US; 346138365)';
+const notes = [];
+const note = (step, status, extra) => notes.push({ step, status, ...(extra || {}) });
+
+// 1. Web profile JSON (desktop web headers, then the mobile app's headers)
 async function fromWebJson(handle) {
-  for (const host of ['https://www.instagram.com', 'https://i.instagram.com']) {
-    const r = await get(`${host}/api/v1/users/web_profile_info/?username=${handle}`, {
-      'User-Agent': UA,
-      'x-ig-app-id': APP_ID,
-      Accept: 'application/json',
-      'Accept-Language': 'en-US,en;q=0.9',
-      Referer: `https://www.instagram.com/${handle}/`,
-    }).catch(() => null);
-    if (!r) continue;
-    if (r.status === 404) return { notFound: true };
-    if (!r.ok) continue;
+  const tries = [
+    ['www', `https://www.instagram.com/api/v1/users/web_profile_info/?username=${handle}`, { 'User-Agent': UA, 'x-ig-app-id': APP_ID, 'X-Requested-With': 'XMLHttpRequest', Referer: `https://www.instagram.com/${handle}/` }],
+    ['mobile', `https://i.instagram.com/api/v1/users/web_profile_info/?username=${handle}`, { 'User-Agent': MOBILE_UA, 'x-ig-app-id': '567067343352427' }],
+  ];
+  for (const [name, url, h] of tries) {
+    const r = await get(url, { Accept: 'application/json', 'Accept-Language': 'en-US,en;q=0.9', ...h }).catch((e) => ({ status: 'error:' + e.name }));
+    if (!r.ok) { note('json_' + name, r.status); continue; }
     const j = await r.json().catch(() => null);
     const u = j && j.data && j.data.user;
-    if (u === null) return { notFound: true };
     const n = u && u.edge_followed_by && u.edge_followed_by.count;
+    note('json_' + name, r.status, { parsed: Number.isFinite(n) });
     if (Number.isFinite(n)) {
-      return { handle: u.username || handle, name: u.full_name || '', followers: n, avatar: u.profile_pic_url_hd || u.profile_pic_url || '', via: 'web_json' };
+      return { handle: u.username || handle, name: u.full_name || '', followers: n, avatar: u.profile_pic_url_hd || u.profile_pic_url || '', via: 'web_json_' + name };
     }
   }
   return null;
 }
 
-// 2. Public profile page
-async function fromHtml(handle) {
-  const r = await get(`https://www.instagram.com/${handle}/`, {
-    'User-Agent': UA,
-    Accept: 'text/html,application/xhtml+xml',
-    'Accept-Language': 'en-US,en;q=0.9',
-  }).catch(() => null);
-  if (!r) return null;
-  if (r.status === 404) return { notFound: true };
-  if (!r.ok) return null;
-  const html = await r.text();
-
-  // Exact count, when the page embeds its JSON
+function parseMetaText(handle, html) {
   let exact = null;
   const em = html.match(/"edge_followed_by"\s*:\s*\{\s*"count"\s*:\s*(\d+)/) || html.match(/"follower_count"\s*:\s*(\d+)/);
   if (em) exact = parseInt(em[1], 10);
-
-  // og:description: "12.4K Followers, 310 Following, 1,024 Posts - See Instagram photos and videos from Name (@handle)"
   const meta = html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/i)
     || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:description["']/i)
     || html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i);
   const desc = meta ? decode(meta[1]) : '';
   const fm = desc.match(/([\d.,]+\s*(?:k|m|b|lakh|cr)?)\s+followers/i);
   const approx = fm ? toNumber(fm[1]) : null;
-
   const followers = Number.isFinite(exact) ? exact : approx;
   if (!Number.isFinite(followers)) return null;
-
   const nm = desc.match(/from\s+(.+?)\s+\(@/i) || html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"'(•]+)/i);
   const img = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i);
-  return { handle, name: nm ? decode(nm[1]).trim() : '', followers, avatar: img ? decode(img[1]) : '', via: Number.isFinite(exact) ? 'html_json' : 'og_meta' };
+  return { handle, name: nm ? decode(nm[1]).trim() : '', followers, avatar: img ? decode(img[1]) : '' };
 }
 
-// 3. Graph API (creator and business accounts)
+// 2. Public profile page (desktop, then a link-preview crawler user agent, which Instagram serves meta tags to)
+async function fromHtml(handle) {
+  for (const [name, ua] of [['desktop', UA], ['crawler', 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)']]) {
+    const r = await get(`https://www.instagram.com/${handle}/`, { 'User-Agent': ua, Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9' }).catch((e) => ({ status: 'error:' + e.name }));
+    if (!r.ok) { note('html_' + name, r.status); continue; }
+    const html = await r.text();
+    const out = parseMetaText(handle, html);
+    note('html_' + name, r.status, { parsed: !!out, len: html.length });
+    if (out) return { ...out, via: 'html_' + name };
+  }
+  return null;
+}
+
+// 3. Jina Reader, a public page-reading service that fetches the profile from its own servers
+async function fromReader(handle) {
+  const headers = { Accept: 'text/plain', 'X-Return-Format': 'html', 'X-With-Generated-Alt': 'false' };
+  if (process.env.JINA_API_KEY) headers.Authorization = 'Bearer ' + process.env.JINA_API_KEY;
+  const r = await fetch(`https://r.jina.ai/https://www.instagram.com/${handle}/`, { headers, signal: AbortSignal.timeout(15000) }).catch((e) => ({ status: 'error:' + e.name }));
+  if (!r.ok) { note('reader', r.status); return null; }
+  const body = await r.text();
+  let out = parseMetaText(handle, body);
+  if (!out) {
+    const fm = body.match(/([\d.,]+\s*[KkMm]?)\s+Followers/);
+    const n = fm ? toNumber(fm[1]) : null;
+    if (Number.isFinite(n)) {
+      const nm = body.match(/Title:\s*(.+?)\s*\(@/) || body.match(/<title>\s*([^<(]+?)\s*\(@/i);
+      out = { handle, name: nm ? decode(nm[1]).trim() : '', followers: n, avatar: '' };
+    }
+  }
+  note('reader', r.status, { parsed: !!out, len: body.length });
+  return out ? { ...out, via: 'reader' } : null;
+}
+
+// 4. Graph API (creator and business accounts)
 async function fromGraph(handle) {
   const { IG_USER_ID, IG_ACCESS_TOKEN, GRAPH_VERSION = 'v23.0' } = process.env;
-  if (!IG_USER_ID || !IG_ACCESS_TOKEN) return null;
+  if (!IG_USER_ID || !IG_ACCESS_TOKEN) { note('graph', 'not_configured'); return null; }
   const fields = `business_discovery.username(${handle}){username,name,followers_count,profile_picture_url}`;
   const url = `https://graph.facebook.com/${GRAPH_VERSION}/${IG_USER_ID}?fields=${encodeURIComponent(fields)}&access_token=${encodeURIComponent(IG_ACCESS_TOKEN)}`;
   const r = await fetch(url).catch(() => null);
-  if (!r || !r.ok) return null;
+  if (!r || !r.ok) { note('graph', r ? r.status : 'error'); return null; }
   const bd = ((await r.json().catch(() => null)) || {}).business_discovery;
+  note('graph', r.status, { parsed: !!bd });
   if (!bd || !Number.isFinite(bd.followers_count)) return null;
   return { handle: bd.username || handle, name: bd.name || '', followers: bd.followers_count, avatar: bd.profile_picture_url || '', via: 'graph' };
 }
 
 export default async function handler(req, res) {
+  notes.length = 0;
   res.setHeader('Content-Type', 'application/json');
   const handle = String((req.query && req.query.handle) || '').trim().replace(/^@/, '').toLowerCase();
   if (!HANDLE.test(handle)) return res.status(400).json({ error: 'bad_handle' });
+  const debug = req.query && req.query.debug === '1';
 
-  let notFound = false;
-  for (const step of [fromWebJson, fromHtml, fromGraph]) {
+  for (const step of [fromWebJson, fromHtml, fromGraph, fromReader]) {
     let out = null;
-    try { out = await step(handle); } catch (e) { out = null; }
-    if (out && out.notFound) { notFound = true; continue; }
+    try { out = await step(handle); } catch (e) { note(step.name, 'threw:' + e.message); }
     if (out && Number.isFinite(out.followers)) {
-      res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=86400');
-      return res.status(200).json(out);
+      if (!debug) res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=86400');
+      return res.status(200).json(debug ? { ...out, notes } : out);
     }
   }
-  return res.status(notFound ? 404 : 502).json({ error: notFound ? 'not_found' : 'lookup_failed' });
+  res.setHeader('Cache-Control', 'no-store');
+  return res.status(502).json(debug ? { error: 'lookup_failed', notes } : { error: 'lookup_failed' });
 }
