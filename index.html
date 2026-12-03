@@ -51,7 +51,7 @@ svg{display:block}
 /* header */
 header.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,backdrop-filter .3s}
 header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
-.nav{display:flex;align-items:center;gap:20px;height:76px}
+.nav{display:flex;align-items:center;gap:24px;height:76px;padding:0 max(3vw,18px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:1;font-size:19px;font-weight:600;letter-spacing:-.01em}
 .brand small{font-weight:400;font-size:19px;color:#fff;opacity:.92}
 .nav .lk{text-decoration:none;font-size:15px;opacity:.9}
@@ -119,7 +119,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 </svg>
 
 <header class="top" id="top-bar">
-<div class="wrap nav">
+<div class="nav">
 <a class="brand" href="#top" aria-label="Airtribe Creator Launchpad, back to top">
 <svg width="36" height="21" aria-hidden="true"><use href="#at-logo"/></svg>
 <span>airtribe</span><small>Creator Launchpad</small>
@@ -136,10 +136,10 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .hero{position:relative;height:100svh;min-height:660px;overflow:hidden;isolation:isolate;
   background:radial-gradient(ellipse 70% 60% at 55% 38%,#8B47C9 0%,#6A2FA6 30%,#43197A 62%,#240E4C 100%)}
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero .pod{position:relative;width:clamp(130px,min(24vw,30vh),440px);margin-bottom:-10px;will-change:transform;pointer-events:none}
+.hero .pod{position:absolute;left:62%;top:90px;width:clamp(120px,24vw,400px);translate:-50% 0;will-change:transform;pointer-events:none;z-index:0}
 .hero .pod svg{width:100%;height:auto;overflow:visible;animation:hov 7s ease-in-out infinite}
 @keyframes hov{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(2deg)}}
-.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px max(4vw,18px) 40px;gap:clamp(18px,3.4vh,34px);pointer-events:none}
+.hero-copy{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(110px,20vh,240px) max(4vw,18px) 40px;gap:clamp(18px,3.4vh,34px);pointer-events:none}
 .hero-copy>*{pointer-events:auto}
 .hero-copy::before{content:"";position:absolute;left:50%;top:56%;width:min(1500px,96vw);height:min(560px,56vh);translate:-50% -50%;z-index:-1;background:radial-gradient(closest-side,rgba(28,8,60,.5),rgba(28,8,60,.2) 60%,transparent);pointer-events:none}
 .hero h1{font-size:clamp(32px,min(5.4vw,9.5vh),132px);max-width:none;color:#fff;text-shadow:0 3px 0 rgba(18,6,42,.25),0 4px 34px rgba(30,8,60,.6)}
@@ -151,8 +151,8 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 </style>
 <section class="hero" aria-labelledby="h-hero">
 <svg class="scene" id="hero-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-<div class="hero-copy">
 <div class="pod" id="hero-pod" aria-hidden="true"><svg viewBox="0 0 340 360"><use href="#pod"/></svg></div>
+<div class="hero-copy">
 <h1 id="h-hero" data-words>Know Your Audience. Build With AI.<br>Launch What They’ll Use.</h1>
 <a class="go" href="#story">Begin Your Launch<span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 <p class="meta">A 12-week Airtribe cohort for creators with 30K+ followers · Cohort 1 starts 1 March 2027</p>
@@ -164,12 +164,13 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .story{position:relative;height:300vh;background:#3A1770}
 .pin{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;isolation:isolate;
   background:radial-gradient(ellipse 80% 70% at 50% 40%,#7A3BBA 0%,#55228F 45%,#2C1060 100%)}
-.story .pod{position:absolute;top:52%;width:clamp(220px,min(28vw,58vh),720px);translate:-50% -50%;z-index:-1;transition:left 1.2s cubic-bezier(.6,0,.2,1),transform 1.2s cubic-bezier(.6,0,.2,1),opacity .6s}
+.story{--pw:clamp(220px,min(28vw,58vh),720px)}
+.story .pod{position:absolute;top:52%;width:var(--pw);translate:-50% -50%;z-index:-1;transition:left 1.2s cubic-bezier(.6,0,.2,1),transform 1.2s cubic-bezier(.6,0,.2,1),opacity .6s}
 .story .pod svg{width:100%;height:auto;overflow:visible;animation:hov 8s ease-in-out infinite}
 .beats{position:absolute;inset:0;pointer-events:none}
 .beat{position:absolute;top:50%;width:min(780px,40vw);text-shadow:0 2px 18px rgba(30,8,60,.55);translate:0 -50%;text-align:center;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s}
 .beat.on{opacity:1;transform:none;filter:none;pointer-events:auto}
-.beat.l{left:max(6vw,18px);text-align:left}.beat.r{right:max(6vw,18px);text-align:left}.beat::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,rgba(24,7,52,.5),rgba(24,7,52,.25) 60%,transparent);pointer-events:none}.beat.c{width:min(1000px,86vw)}.beat.c{left:50%;top:52%;translate:-50% -50%}.beat .mini{width:clamp(110px,19vh,260px);height:auto;overflow:visible;margin:0 auto 18px;animation:hov 7s ease-in-out infinite}
+.beat.l{right:52%;left:auto;text-align:left}.beat.r{left:52%;right:auto;text-align:left}.beat.l,.beat.r{width:fit-content;max-width:min(780px,42vw)}.beat::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,rgba(24,7,52,.5),rgba(24,7,52,.25) 60%,transparent);pointer-events:none}.beat.c{width:min(1000px,86vw)}.beat.c{left:50%;top:52%;translate:-50% -50%}.beat .mini{width:clamp(110px,19vh,260px);height:auto;overflow:visible;margin:0 auto 18px;animation:hov 7s ease-in-out infinite}
 .beat h2{font-size:clamp(34px,min(4.6vw,8vh),112px);font-weight:600;letter-spacing:-.035em;line-height:1;margin-bottom:20px}
 .beat p{font-size:clamp(18px,min(1.7vw,2.6vh),34px);color:#F0E8FF;line-height:1.45;max-width:30ch}.beat.c p{margin-inline:auto}
 .beat .src{margin-top:16px;color:#D8C8F6}
@@ -180,19 +181,19 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .segs i b{display:block;height:100%;width:0;background:#fff}
 .skip{font-size:13px;color:#EADFFF;text-decoration:none;opacity:.85}
 .skip:hover{opacity:1;text-decoration:underline}
-@media(max-width:1000px){.beat.l,.beat.r{left:50%;right:auto;translate:-50% 0;top:53%;text-align:center;width:min(600px,88vw)}.beat.c{top:50%}.beat p{margin-inline:auto}.story .pod{top:33%;left:50%!important;width:clamp(210px,36vw,320px)}.beat .big{font-size:clamp(56px,10vw,96px)}}
+@media(max-width:1000px){.beat.l,.beat.r{left:50%;right:auto;translate:-50% 0;top:53%;text-align:center;width:min(600px,88vw);max-width:none}.beat.c{top:50%}.beat p{margin-inline:auto}.story .pod{top:33%;left:50%!important;width:clamp(210px,36vw,320px)}.beat .big{font-size:clamp(56px,10vw,96px)}}
 @media(max-height:560px){.story .pod{display:none}.beat.l,.beat.r,.beat.c{left:50%!important;right:auto!important;top:50%!important;translate:-50% -50%!important;width:min(640px,88vw)!important;text-align:center}.beat p{margin-inline:auto}.beat .mini{display:none}.beat h2{font-size:clamp(28px,8vh,44px)!important}.beat .big{font-size:clamp(44px,13vh,72px)!important}.prog{bottom:12px}.hero .pod{display:none}}
 @media(max-width:600px){.story .pod{top:32%}.beat.l,.beat.r{top:52%}.win-copy{padding:24px 22px 64px!important}.win.c{width:calc(100% - 64px)!important}.win .arr.side{width:42px!important;height:42px!important;top:auto!important;bottom:14px;translate:none!important}#prev{left:14px!important}#next{right:14px!important}.beat h2{font-size:34px;margin-bottom:14px}.beat p{font-size:17px}.beat .big{font-size:56px}.beat .src{margin-top:10px}}
 </style>
 <section class="story" id="story" aria-label="Why Creator Launchpad">
 <div class="pin">
 <svg class="scene" id="story-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-<div class="pod" id="story-pod" aria-hidden="true" style="left:74%"><svg viewBox="0 0 340 360"><use href="#pod"/></svg></div>
+<div class="pod" id="story-pod" aria-hidden="true" style="left:calc(52% + var(--pw) / 2)"><svg viewBox="0 0 340 360"><use href="#pod"/></svg></div>
 <div class="beats">
-<div class="beat l on" data-pod="74"><h2>Your audience is already here.</h2><p>They follow you for answers. Right now those answers live in your comments and DMs.</p></div>
-<div class="beat r" data-pod="26"><p class="big">8–10%</p><h2>Most creators rent their audience out.</h2><p>Only 8–10% of India’s 2–2.5 million active creators earn meaningfully, and about 90% of that money comes from brand deals.</p><p class="src">BCG, From Content to Commerce, 2025</p></div>
-<div class="beat l" data-pod="74"><h2>A product lets you own it.</h2><p>The question your followers ask every week can become an AI tool they use, and pay for. You don’t need to code to build it.</p></div>
-<div class="beat c" data-pod="50"><svg class="mini" viewBox="0 0 340 360" aria-hidden="true"><use href="#pod"/></svg><h2 style="font-size:clamp(40px,min(5vw,9vh),120px)">Creator Launchpad</h2><p>12 weeks with Airtribe. Build your AI product, then launch it to the audience you already have.</p><p class="src" style="margin-top:18px">Cohort 1 · starts 1 March 2027 · 50 seats</p></div>
+<div class="beat l on" data-pod="R"><h2>Your audience is already here.</h2><p>They follow you for answers. Right now those answers live in your comments and DMs.</p></div>
+<div class="beat r" data-pod="L"><p class="big">8–10%</p><h2>Most creators rent their audience out.</h2><p>Only 8–10% of India’s 2–2.5 million active creators earn meaningfully, and about 90% of that money comes from brand deals.</p><p class="src">BCG, From Content to Commerce, 2025</p></div>
+<div class="beat l" data-pod="R"><h2>A product lets you own it.</h2><p>The question your followers ask every week can become an AI tool they use, and pay for. You don’t need to code to build it.</p></div>
+<div class="beat c" data-pod="C"><svg class="mini" viewBox="0 0 340 360" aria-hidden="true"><use href="#pod"/></svg><h2 style="font-size:clamp(40px,min(5vw,9vh),120px)">Creator Launchpad</h2><p>12 weeks with Airtribe. Build your AI product, then launch it to the audience you already have.</p><p class="src" style="margin-top:18px">Cohort 1 · starts 1 March 2027 · 50 seats</p></div>
 </div>
 <div class="prog"><div class="segs" id="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><a class="skip" href="#how">Skip</a></div>
 </div>
@@ -277,7 +278,8 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 
 <!-- ============ DATA ============ -->
 <style>
-.space{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#1E0B45 0%,#2A1159 100%);padding:clamp(80px,10vw,128px) 0}
+.space{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#1E0B45 0%,#2A1159 100%);padding:clamp(72px,8vw,112px) 0}
+#why{padding-bottom:clamp(36px,4vw,56px)}#who{padding-top:clamp(36px,4vw,56px)}
 .space .scene{opacity:.9}
 .head2{display:grid;grid-template-columns:1.1fr 1fr;gap:24px 60px;align-items:end;margin-bottom:56px}
 @media(max-width:860px){.head2{grid-template-columns:1fr}}
@@ -695,6 +697,15 @@ let mx = 0, my = 0, tx = 0, ty = 0;
 addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 const scenes = [...document.querySelectorAll('svg.scene')];
 const heroPod = $('hero-pod');
+function fitHeroPod() {
+  const h1 = $('h-hero').getBoundingClientRect(), hero = heroPod.parentElement.getBoundingClientRect();
+  const top = 84, room = h1.top - hero.top - top - 14;          // space between the header and the headline
+  const w = Math.max(0, Math.min(room / 1.06, innerWidth < 700 ? innerWidth * 0.5 : innerWidth * 0.26, 400));
+  heroPod.style.width = w + 'px'; heroPod.style.top = Math.max(top, h1.top - hero.top - w * 1.06 - 12) + 'px';
+  heroPod.style.left = innerWidth < 700 ? '50%' : '62%';
+  heroPod.style.display = w < 90 ? 'none' : '';
+}
+fitHeroPod(); addEventListener('resize', fitHeroPod); document.fonts && document.fonts.ready.then(fitHeroPod);
 function frame() {
   tx += (mx - tx) * 0.05; ty += (my - ty) * 0.05;
   const vh = innerHeight;
@@ -708,7 +719,7 @@ function frame() {
     });
   }
   const hs = Math.min(scrollY, vh);
-  heroPod.style.transform = `translate(${f(-tx * 18)}px, ${f(-ty * 12 - hs * 0.25)}px)`;
+  heroPod.style.transform = `translate(${f(-tx * 18)}px, ${f(-Math.abs(ty) * 10 - hs * 0.25)}px)`;
   requestAnimationFrame(frame);
 }
 if (!REDUCED) requestAnimationFrame(frame);
@@ -726,7 +737,7 @@ function onStory() {
   if (k !== beatNow) {
     beatNow = k;
     beats.forEach((b, i) => b.classList.toggle('on', i === k));
-    sPod.style.left = beats[k].dataset.pod + '%';
+    sPod.style.left = { R: 'calc(52% + var(--pw) / 2)', L: 'calc(48% - var(--pw) / 2)', C: '50%' }[beats[k].dataset.pod];
     sPod.style.opacity = k === 3 ? '0' : '1';
     sPod.style.transform = `rotate(${k % 2 ? 8 : -6}deg)`;
   }
