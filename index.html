@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Launchpad · Airtribe</title>
+<meta name="description" content="A 12-week Airtribe cohort for creators with 30K+ followers: build an AI product for the audience you already have, then launch it to them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+/* VOICE: confident and creator-first. Short lines, real numbers.
+   IDEA: a launch mission. The creator's audience is the world they launch into.
+   PICTURE: illustrated outer space in the style of the Cyera AI Guardian reference — outlined rocks, lime crystals,
+   a launch pod — with a cockpit whose windows show the four stages of the program.
+   COLOUR and TYPE: Airtribe violet #585DFF and lavender over deep space purples, ink outlines, lime highlights. DM Sans throughout. */
+:root{
+  color-scheme:dark;
+  --ink:#12062A; --deep:#160923; --space:#1B0C3E; --space2:#26114F;
+  --violet:#585DFF; --lav:#C9C6FF; --lilac:#D9B8FF; --pod:#CDA8F5;
+  --lime:#C4F27A; --peach:#FF9E7A; --butter:#FFD66B; --teal:#2BB5A0;
+  --text:#F6F2FF; --soft:#CFC3EA; --mute:#A493C9;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--space);color:var(--text);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,68px)}
+h3{font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.src{font-size:13px;color:var(--mute)}
+.lead{color:var(--soft);font-size:19px;max-width:560px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--lime);border:1.5px solid var(--ink);transform:rotate(45deg)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+svg{display:block}
+
+/* buttons */
+.go{display:inline-flex;align-items:center;gap:16px;background:var(--deep);color:#fff;text-decoration:none;border:0;border-radius:16px;padding:8px 8px 8px 24px;font:500 16px/1 "DM Sans",sans-serif;cursor:pointer;min-height:56px;box-shadow:0 0 0 1.5px rgba(255,255,255,.08),0 14px 30px rgba(10,3,25,.45);transition:transform .25s,box-shadow .25s}
+.go .ar{width:42px;height:42px;border-radius:11px;background:#fff;display:grid;place-items:center;color:var(--deep);transition:transform .25s}
+.go:hover{transform:translateY(-2px)}
+.go:hover .ar{transform:translateX(3px)}
+.go.sm{min-height:48px;padding:6px 6px 6px 18px;font-size:15px;border-radius:13px}
+.go.sm .ar{width:36px;height:36px;border-radius:9px}
+.wbtn{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#4A1F7A;text-decoration:none;font-weight:600;font-size:15px;padding:0 18px;height:44px;border-radius:10px;border:0;cursor:pointer;font-family:inherit}
+
+/* header */
+header.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,backdrop-filter .3s}
+header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
+.nav{display:flex;align-items:center;gap:20px;height:76px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:1;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.brand small{font-weight:400;font-size:19px;color:#fff;opacity:.92}
+.nav .lk{text-decoration:none;font-size:15px;opacity:.9}
+.nav .lk:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){.nav .lk{display:none}.brand small{display:none}}
+
+/* floating parts of the illustration */
+.fl{animation:fl 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.fl.b{animation-duration:12s;animation-delay:-3s}.fl.c{animation-duration:15s;animation-delay:-6s}.fl.d{animation-duration:7s;animation-delay:-2s}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(4deg)}}
+.spinslow{animation:sp 40s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- Shared drawings: Airtribe mark, the launch pod -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="lg" x1="17.1" y1="2.6" x2="27.1" y2="23.8" gradientUnits="userSpaceOnUse"><stop stop-color="#585DFF"/><stop offset="1" stop-color="#AE8BFF"/></linearGradient>
+  <radialGradient id="podG" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#EBD9FF"/><stop offset=".45" stop-color="#C9A1F3"/><stop offset="1" stop-color="#8A55D6"/></radialGradient>
+  <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A45C8"/><stop offset="1" stop-color="#3B1880"/></linearGradient>
+  <radialGradient id="jetG" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#9EA1FF" stop-opacity=".9"/><stop offset="1" stop-color="#585DFF" stop-opacity="0"/></radialGradient>
+  <clipPath id="podClip"><circle r="150"/></clipPath>
+  <clipPath id="winL"><path d="M-118-64c4-16 16-24 32-24h58c12 0 20 9 20 21v92c0 12-9 20-21 20h-64c-16 0-26-10-28-25z"/></clipPath>
+  <clipPath id="winR"><path d="M12-80c0-12 9-21 21-21h60c17 0 27 10 29 26l6 78c1 15-9 25-24 25H33c-12 0-21-9-21-21z"/></clipPath>
+  <symbol id="at-logo" viewBox="0 0 40.36 23.69"><path d="M31.27 23.45c-.04.03-.15.08-.19.09-.24.1-.5.15-.76.15h-6.62L11.8 0h7.7l11.78 23.44Z" fill="url(#lg)"/><path d="M0 23.69l7.7 0L19.79 0l-7.7.01Z" fill="#fff"/><path d="M30.21.49c.67 0 1.3.32 1.7.85l6.31 8.45c.91 1.22.91 2.89 0 4.1l-6.31 8.46c-.4.53-1.03.85-1.7.85H.8l4.57-8.89c.79-1.54.79-3.38 0-4.92L.8.49Z" fill="none" stroke="#fff" stroke-width=".98"/></symbol>
+  <symbol id="pod" viewBox="-170 -175 340 360" overflow="visible">
+    <ellipse cx="0" cy="168" rx="70" ry="40" fill="url(#jetG)" class="jet"/>
+    <circle r="150" fill="url(#podG)" stroke="#12062A" stroke-width="2.5"/>
+    <g clip-path="url(#podClip)">
+      <circle cx="70" cy="40" r="150" fill="#5B2BA8" opacity=".28"/>
+      <path d="M-150-92C-70-118 70-118 150-92" fill="none" stroke="#12062A" stroke-opacity=".45" stroke-width="1.4"/>
+      <path d="M-150-104C-70-132 70-132 150-104" fill="none" stroke="#12062A" stroke-opacity=".3" stroke-width="1.2"/>
+      <path d="M-160 52C-70 78 70 78 160 52" fill="none" stroke="#12062A" stroke-opacity=".5" stroke-width="1.4"/>
+      <path d="M-160 74C-70 102 70 102 160 74" fill="#B98AEB" fill-opacity=".55" stroke="#12062A" stroke-opacity=".5" stroke-width="1.4"/>
+      <path d="M-150 104C-70 128 70 128 150 104" fill="none" stroke="#12062A" stroke-opacity=".4" stroke-width="1.2"/>
+      <path d="M-60 76v26M60 76v26M-118 66v24M118 66v24" stroke="#12062A" stroke-opacity=".45" stroke-width="1.2"/>
+      <path d="M-128-28c-20 40-14 90 18 128" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <!-- left window: a creator at a ring light -->
+    <path d="M-118-64c4-16 16-24 32-24h58c12 0 20 9 20 21v92c0 12-9 20-21 20h-64c-16 0-26-10-28-25z" fill="#E7D3FF" stroke="#12062A" stroke-width="2"/>
+    <g transform="translate(-4 -4) scale(.93)" transform-origin="-60 -20">
+      <path d="M-118-64c4-16 16-24 32-24h58c12 0 20 9 20 21v92c0 12-9 20-21 20h-64c-16 0-26-10-28-25z" fill="url(#glassG)" stroke="#12062A" stroke-width="1.5"/>
+    </g>
+    <g clip-path="url(#winL)">
+      <circle cx="-42" cy="-30" r="26" fill="none" stroke="#FFD66B" stroke-width="6"/>
+      <circle cx="-42" cy="-30" r="26" fill="none" stroke="#12062A" stroke-width="1"/>
+      <circle cx="-70" cy="-6" r="14" fill="#2A1352" stroke="#12062A" stroke-width="1.5"/>
+      <path d="M-98 44c0-22 12-36 28-36s28 14 28 36z" fill="#2A1352" stroke="#12062A" stroke-width="1.5"/>
+      <path d="M-104-92L-30 40M-84-92L-10 40" stroke="#C9A1F3" stroke-opacity=".35" stroke-width="10"/>
+    </g>
+    <!-- right window: glare -->
+    <path d="M12-80c0-12 9-21 21-21h60c17 0 27 10 29 26l6 78c1 15-9 25-24 25H33c-12 0-21-9-21-21z" fill="#E7D3FF" stroke="#12062A" stroke-width="2"/>
+    <path d="M20-74c0-10 7-17 17-17h54c13 0 21 8 23 21l5 70c1 12-7 20-19 20H37c-10 0-17-7-17-17z" fill="url(#glassG)" stroke="#12062A" stroke-width="1.5"/>
+    <g clip-path="url(#winR)"><path d="M50-110L140 40M78-110L168 40" stroke="#C9A1F3" stroke-opacity=".75" stroke-width="16"/><path d="M30-110L120 40" stroke="#C9A1F3" stroke-opacity=".35" stroke-width="5"/></g>
+    <!-- badge and thruster -->
+    <rect x="-22" y="80" width="44" height="22" rx="6" fill="#1B0C3E" stroke="#12062A" stroke-width="1.5"/>
+    <use href="#at-logo" x="-14" y="84" width="28" height="15"/>
+    <ellipse cx="0" cy="143" rx="44" ry="8" fill="#585DFF" stroke="#12062A" stroke-width="2"/>
+    <ellipse cx="0" cy="142" rx="30" ry="4" fill="#B9BBFF"/>
+  </symbol>
+</defs>
+</svg>
+
+<header class="top" id="top-bar">
+<div class="wrap nav">
+<a class="brand" href="#top" aria-label="Airtribe Creator Launchpad, back to top">
+<svg width="36" height="21" aria-hidden="true"><use href="#at-logo"/></svg>
+<span>airtribe</span><small>Creator Launchpad</small>
+</a>
+<a class="lk" href="https://www.airtribe.live" target="_blank" rel="noopener">Visit Airtribe</a>
+<a class="wbtn" href="#price">Check your price</a>
+</div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{position:relative;height:100svh;min-height:660px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse 70% 60% at 55% 38%,#8B47C9 0%,#6A2FA6 30%,#43197A 62%,#240E4C 100%)}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero .pod{position:absolute;left:61%;top:30%;width:clamp(240px,26vw,400px);translate:-50% -50%;z-index:-1;will-change:transform}
+.hero .pod svg{width:100%;height:auto;overflow:visible;animation:hov 7s ease-in-out infinite}
+@keyframes hov{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px max(4vw,18px) 60px;gap:34px;pointer-events:none}
+.hero-copy>*{pointer-events:auto}
+.hero h1{font-size:clamp(40px,5.9vw,90px);max-width:none;color:#fff;text-shadow:0 2px 30px rgba(30,8,60,.35);margin-top:8vh}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(28px);filter:blur(8px);animation:wIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wIn{to{opacity:1;transform:none;filter:none}}
+.hero .meta{font-size:14px;color:#EADFFF;opacity:0;animation:wIn .8s 1.2s forwards}
+.hero .go{opacity:0;animation:wIn .8s 1s forwards}
+@media(max-width:700px){.hero .pod{left:60%;top:24%;width:220px}.hero h1{margin-top:22vh}}
+</style>
+<section class="hero" aria-labelledby="h-hero">
+<svg class="scene" id="hero-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="pod" id="hero-pod" aria-hidden="true"><svg viewBox="0 0 340 360"><use href="#pod"/></svg></div>
+<div class="hero-copy">
+<h1 id="h-hero" data-words>Know Your Audience. Build With AI.<br>Launch What They’ll Use.</h1>
+<a class="go" href="#story">Begin Your Launch<span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<p class="meta">A 12-week Airtribe cohort for creators with 30K+ followers · Cohort 1 starts 1 March 2027</p>
+</div>
+</section>
+
+<!-- ============ STORY (pinned) ============ -->
+<style>
+.story{position:relative;height:300vh;background:#3A1770}
+.pin{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse 80% 70% at 50% 40%,#7A3BBA 0%,#55228F 45%,#2C1060 100%)}
+.story .pod{position:absolute;top:52%;width:clamp(280px,33vw,500px);translate:-50% -50%;z-index:-1;transition:left 1.2s cubic-bezier(.6,0,.2,1),transform 1.2s cubic-bezier(.6,0,.2,1)}
+.story .pod svg{width:100%;height:auto;overflow:visible;animation:hov 8s ease-in-out infinite}
+.beats{position:absolute;inset:0;pointer-events:none}
+.beat{position:absolute;top:50%;width:min(620px,86vw);translate:0 -50%;text-align:center;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s}
+.beat.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.beat.l{left:max(10vw,18px);text-align:left}.beat.r{right:max(10vw,18px);text-align:left}.beat.c{left:50%;top:64%;translate:-50% -50%}
+.beat h2{font-size:clamp(40px,4.8vw,76px);font-weight:600;letter-spacing:-.035em;line-height:1;margin-bottom:20px}
+.beat p{font-size:clamp(18px,1.7vw,24px);color:#F0E8FF;line-height:1.45;max-width:30ch}.beat.c p{margin-inline:auto}
+.beat .src{margin-top:16px;color:#D8C8F6}
+.beat .big{font-size:clamp(64px,8vw,120px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--lime);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;margin-bottom:6px}
+.prog{position:absolute;left:50%;bottom:26px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(640px,80vw)}
+.segs{display:flex;gap:8px;width:100%}
+.segs i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.segs i b{display:block;height:100%;width:0;background:#fff}
+.skip{font-size:13px;color:#EADFFF;text-decoration:none;opacity:.85}
+.skip:hover{opacity:1;text-decoration:underline}
+@media(max-width:1000px){.beat.l,.beat.r,.beat.c{left:50%;right:auto;translate:-50% 0;top:53%;text-align:center}.beat p{margin-inline:auto}.story .pod{top:33%;left:50%!important;width:clamp(210px,36vw,320px)}.beat .big{font-size:clamp(56px,10vw,96px)}}
+@media(max-width:600px){.story .pod{top:28%}.beat.l,.beat.r,.beat.c{top:47%}.beat h2{font-size:34px;margin-bottom:14px}.beat p{font-size:17px}.beat .big{font-size:56px}.beat .src{margin-top:10px}}
+</style>
+<section class="story" id="story" aria-label="Why Creator Launchpad">
+<div class="pin">
+<svg class="scene" id="story-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="pod" id="story-pod" aria-hidden="true" style="left:65%"><svg viewBox="0 0 340 360"><use href="#pod"/></svg></div>
+<div class="beats">
+<div class="beat l on" data-pod="65"><h2>Your audience is already here.</h2><p>They follow you for answers. Right now those answers live in your comments and DMs.</p></div>
+<div class="beat r" data-pod="34"><p class="big">8–10%</p><h2>Most creators rent their audience out.</h2><p>Only 8–10% of India’s 2–2.5 million active creators earn meaningfully, and about 90% of that money comes from brand deals.</p><p class="src">BCG, From Content to Commerce, 2025</p></div>
+<div class="beat l" data-pod="65"><h2>A product lets you own it.</h2><p>The question your followers ask every week can become an AI tool they use, and pay for. You don’t need to code to build it.</p></div>
+<div class="beat c" data-pod="50"><h2 style="font-size:clamp(44px,5vw,76px)">Creator Launchpad</h2><p>12 weeks with Airtribe. Build your AI product, then launch it to the audience you already have.</p><p class="src" style="margin-top:18px">Cohort 1 · starts 1 March 2027 · 50 seats</p></div>
+</div>
+<div class="prog"><div class="segs" id="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><a class="skip" href="#how">Skip</a></div>
+</div>
+</section>
+
+<!-- ============ COCKPIT: how the 12 weeks run ============ -->
+<style>
+.cockpit{position:relative;padding:120px 0 0;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#D7B5F7 0%,#C49BF0 55%,#A97BE0 100%);color:var(--deep)}
+.cockpit::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(circle at 50% 120%,rgba(40,10,80,.35),transparent 60%),
+  repeating-linear-gradient(90deg,transparent 0 119px,rgba(18,6,42,.07) 119px 121px)}
+.ck-label{display:flex;justify-content:center;margin-bottom:52px}
+.ck-label span{background:var(--deep);color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.windows{position:relative;height:clamp(420px,min(66vh,46vw),580px)}
+.win{position:absolute;top:0;height:100%;border-radius:clamp(36px,4vw,64px);overflow:hidden;border:3px solid var(--ink);
+  box-shadow:0 0 0 14px #E6CCFF,0 0 0 17px var(--ink),0 0 0 30px #CCA6F2,0 0 0 32px rgba(18,6,42,.35),inset 0 0 0 2px rgba(255,255,255,.25)}
+.win svg{position:absolute;inset:0;width:100%;height:100%}
+.win .layer{position:absolute;inset:0;transition:opacity .8s}
+.win.c{left:50%;width:min(64vw,880px);translate:-50% 0;z-index:2}
+.win.l{right:calc(50% + min(32vw,440px) + 64px);width:34vw}
+.win.r{left:calc(50% + min(32vw,440px) + 64px);width:34vw}
+.win.l,.win.r{filter:saturate(.9) brightness(.92)}
+.win-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:32px 28px;color:#fff;z-index:3}
+.win-copy .wk{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.win-copy h2{font-size:clamp(48px,6.4vw,100px);letter-spacing:-.045em;text-shadow:0 4px 30px rgba(20,6,50,.35);margin-top:4px}
+.win-copy .sub{font-size:clamp(15px,1.3vw,18px);max-width:48ch;margin:6px auto 0;opacity:.95}
+.win-copy .go{background:var(--deep);padding:0 22px;min-height:46px;border-radius:12px;font-size:15px}
+.detail{width:min(500px,100%);background:rgba(22,9,35,.86);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 22px;text-align:left;display:none}
+.detail.on{display:block;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+.detail ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:#fff;font-size:16px}
+.detail li{display:flex;gap:12px;align-items:flex-start}
+.detail li::before{content:"";flex:none;margin-top:7px;width:9px;height:9px;border-radius:2px;background:var(--lime);transform:rotate(45deg)}
+.consoles{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:18px;margin-top:64px;padding:0 max(3vw,16px)}
+.cons{background:#2A1352;border:2.5px solid var(--ink);border-bottom:0;border-radius:26px 26px 0 0;padding:20px 22px 26px;color:#EADFFF;min-height:170px;position:relative;box-shadow:inset 0 0 0 1.5px rgba(201,166,255,.12)}
+.cons .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#B8A5E0}
+.weeks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
+.weeks i{height:28px;border-radius:6px;border:1.5px solid #4A2D80;background:#21103F;font-style:normal;font-size:11px;display:grid;place-items:center;color:#8E7BB8;transition:.4s}
+.weeks i.on{background:var(--lime);border-color:var(--ink);color:var(--ink);font-weight:700}
+.nav3{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.arr{width:46px;height:46px;border-radius:12px;border:1.5px solid #5C3C96;background:#1F0E3D;color:#fff;display:grid;place-items:center;cursor:pointer}
+.arr:hover{background:#34195F}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#6B52A0;cursor:pointer}
+.dots button.on{background:#fff;width:26px;border-radius:6px}
+.radar{position:absolute;inset:auto 0 0;height:70px;overflow:hidden;opacity:.9}
+.readout{display:flex;flex-direction:column;gap:9px;margin-top:14px;font-size:15px}
+.readout div{display:flex;justify-content:space-between;border-bottom:1px dashed #4A2D80;padding-bottom:7px}
+.readout b{color:var(--lime);font-weight:600}
+@media(max-width:900px){.win.l,.win.r{display:none}.win.c{width:calc(100% - 96px)}.windows{height:clamp(440px,72vw,560px)}.consoles{grid-template-columns:1fr}.consoles .cons:not(.mid){display:none}}
+</style>
+<section class="cockpit" id="how" aria-labelledby="h-stage">
+<div class="ck-label"><span>How the 12 weeks run</span></div>
+<div class="windows" id="windows">
+<div class="win l" aria-hidden="true"><div class="layer" id="win-l"></div></div>
+<div class="win c">
+  <div class="layer" id="win-c"></div>
+  <div class="win-copy">
+    <div><p class="wk" id="st-wk">Weeks 1–2</p><h2 id="h-stage">Find It</h2><p class="sub" id="st-sub"></p></div>
+    <div class="detail" id="detail" role="region" aria-live="polite"><ul id="st-list"></ul></div>
+    <button class="go" type="button" id="explore" aria-expanded="false" aria-controls="detail">Explore</button>
+  </div>
+</div>
+<div class="win r" aria-hidden="true"><div class="layer" id="win-r"></div></div>
+</div>
+<div class="consoles">
+<div class="cons"><p class="lbl">Timeline</p><div class="weeks" id="weeks"></div><p class="src" style="margin-top:12px;color:#A893D4">Live sessions every week</p></div>
+<div class="cons mid"><p class="lbl" style="text-align:center">Swipe to explore the stages</p>
+  <div class="nav3"><button class="arr" type="button" id="prev" aria-label="Previous stage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="dots" id="dots" role="tablist" aria-label="Stages"></div><button class="arr" type="button" id="next" aria-label="Next stage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <svg class="radar" viewBox="0 0 400 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="#5C3C96" stroke-width="1.5"><path d="M20 70a180 180 0 0 1 360 0"/><path d="M80 70a120 120 0 0 1 240 0"/><path d="M140 70a60 60 0 0 1 120 0"/><path d="M200 70V0M60 10l140 60M340 10L200 70"/></g><circle id="blip" cx="200" cy="18" r="6" fill="#C4F27A" stroke="#12062A" stroke-width="1.5"/></svg>
+</div>
+<div class="cons"><p class="lbl">Cohort 1</p><div class="readout"><div><span>Starts</span><b>1 Mar 2027</b></div><div><span>Seats</span><b>50</b></div><div><span>Format</span><b>Live, weekly</b></div><div><span>You keep</span><b>Product, users, revenue</b></div></div></div>
+</div>
+</section>
+
+<!-- ============ DATA ============ -->
+<style>
+.space{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#1E0B45 0%,#2A1159 100%);padding:clamp(80px,10vw,128px) 0}
+.space .scene{opacity:.9}
+.head2{display:grid;grid-template-columns:1.1fr 1fr;gap:24px 60px;align-items:end;margin-bottom:56px}
+@media(max-width:860px){.head2{grid-template-columns:1fr}}
+.panel{background:#24104A;border:2.5px solid var(--ink);border-radius:26px;box-shadow:inset 0 0 0 1.5px rgba(201,166,255,.12),0 8px 0 #0E0424}
+.data{display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.data .cell{padding:28px 26px 26px;display:flex;flex-direction:column;gap:12px;border-right:2px solid #12062A;position:relative}
+.data .cell:last-child{border-right:0}
+.data .n{font-size:clamp(48px,4.8vw,70px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--lime);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;white-space:nowrap}
+.data p{color:#E5DAFA;font-size:16px}
+.data .src{margin-top:auto;padding-top:8px;color:#A893D4}
+.data .cell::before{content:"";position:absolute;top:16px;right:16px;width:8px;height:8px;border-radius:50%;background:#5C3C96;box-shadow:-14px 0 0 #5C3C96,-28px 0 0 #5C3C96}
+@media(max-width:980px){.data{grid-template-columns:1fr 1fr}.data .cell:nth-child(2){border-right:0}.data .cell:nth-child(-n+2){border-bottom:2px solid #12062A}}
+@media(max-width:560px){.data{grid-template-columns:1fr}.data .cell{border-right:0;border-bottom:2px solid #12062A}.data .cell:last-child{border-bottom:0}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.shown{opacity:1;transform:none}
+</style>
+<section class="space" id="why" aria-labelledby="h-why">
+<svg class="scene" id="why-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="wrap">
+<div class="head2 reveal"><div><p class="eyebrow">Mission data</p><h2 id="h-why" style="margin-top:16px">Why creators, why now</h2></div><p class="lead">Creators already have reach and trust. What’s missing is something of their own to sell, and AI tools now make that buildable without a dev team.</p></div>
+<div class="panel data reveal">
+<div class="cell"><span class="n">8–10%</span><p>of India’s 2–2.5 million active creators earn meaningfully from their content.</p><span class="src">BCG, From Content to Commerce, 2025</span></div>
+<div class="cell"><span class="n">~90%</span><p>of creator-economy revenue in India comes from brand spend. Little comes from products or subscriptions.</p><span class="src">BCG, 2025</span></div>
+<div class="cell"><span class="n">3–7%</span><p>engagement for Indian micro creators on Instagram, against 0.45% for brand accounts.</p><span class="src">upGrowth 2026 · Socialinsider Q3 2026</span></div>
+<div class="cell"><span class="n">63%</span><p>of people using AI app builders like Lovable, Bolt and Replit aren’t developers.</p><span class="src">13Labs, 2026</span></div>
+</div>
+</div>
+</section>
+
+<!-- ============ WHO + BUILD ============ -->
+<style>
+.crew{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.crew .panel{padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .3s}
+.crew .panel:hover{transform:translateY(-6px)}
+.crew svg{width:72px;height:72px;margin-bottom:6px}
+.crew p{color:#DCCFF5;font-size:16px}
+@media(max-width:980px){.crew{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.crew{grid-template-columns:1fr}}
+.builds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bd{position:relative;border:2.5px solid var(--ink);border-radius:24px;padding:24px 24px 26px;color:var(--deep);display:flex;flex-direction:column;gap:30px;min-height:190px;box-shadow:0 8px 0 #0E0424;overflow:hidden;transition:transform .3s}
+.bd:hover{transform:translateY(-6px) rotate(-.6deg)}
+.bd .q{font-size:20px;font-weight:500;letter-spacing:-.01em;max-width:16ch;line-height:1.25}
+.bd b{font-size:15px;font-weight:600;margin-top:auto;display:flex;align-items:center;gap:10px}
+.bd b::before{content:"→";display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--deep);color:#fff;font-size:14px}
+.bd svg{position:absolute;right:14px;top:14px;width:66px;height:66px}
+@media(max-width:900px){.builds{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.builds{grid-template-columns:1fr}}
+</style>
+<section class="space" id="who" aria-labelledby="h-who" style="background:linear-gradient(180deg,#2A1159 0%,#341470 100%)">
+<svg class="scene" id="who-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="wrap">
+<div class="head2 reveal"><div><p class="eyebrow">The crew</p><h2 id="h-who" style="margin-top:16px">Who it’s for</h2></div><p class="lead">Creators with a real audience and a question they answer again and again. You don’t need to code or have a product idea yet.</p></div>
+<div class="crew">
+<div class="panel reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="2" y="2" width="68" height="68" rx="18" fill="#585DFF" stroke="#12062A" stroke-width="2.5"/><circle cx="28" cy="29" r="8" fill="#FFD66B" stroke="#12062A" stroke-width="2"/><path d="M14 54c0-9 6-15 14-15s14 6 14 15z" fill="#FFD66B" stroke="#12062A" stroke-width="2"/><circle cx="47" cy="27" r="6" fill="#C9C6FF" stroke="#12062A" stroke-width="2"/><path d="M40 52c1-8 4-12 8-12 6 0 10 5 10 12z" fill="#C9C6FF" stroke="#12062A" stroke-width="2"/></svg><h3>30K+ followers</h3><p>On Instagram. Your price depends on your follower count, worked out from your profile.</p></div>
+<div class="panel reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="2" y="2" width="68" height="68" rx="18" fill="#FF9E7A" stroke="#12062A" stroke-width="2.5"/><path d="M14 18h44v28H32l-10 9v-9h-8z" fill="#fff" stroke="#12062A" stroke-width="2" stroke-linejoin="round"/><path d="M23 28h26M23 36h16" stroke="#12062A" stroke-width="2.2" stroke-linecap="round"/><circle cx="54" cy="18" r="7" fill="#C4F27A" stroke="#12062A" stroke-width="2"/><path d="M54 15v4M54 21.5v.5" stroke="#12062A" stroke-width="2" stroke-linecap="round"/></svg><h3>A question you keep answering</h3><p>The same thing shows up in your comments and DMs every week. That’s your product.</p></div>
+<div class="panel reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="2" y="2" width="68" height="68" rx="18" fill="#FFD66B" stroke="#12062A" stroke-width="2.5"/><rect x="14" y="18" width="44" height="38" rx="6" fill="#fff" stroke="#12062A" stroke-width="2"/><path d="M14 28h44" stroke="#12062A" stroke-width="2"/><path d="M24 13v9M48 13v9" stroke="#12062A" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="34" width="8" height="7" rx="2" fill="#585DFF" stroke="#12062A" stroke-width="1.5"/><rect x="32" y="34" width="8" height="7" rx="2" fill="#585DFF" stroke="#12062A" stroke-width="1.5"/><rect x="43" y="34" width="8" height="7" rx="2" fill="#585DFF" stroke="#12062A" stroke-width="1.5"/><rect x="21" y="44" width="8" height="7" rx="2" fill="#585DFF" stroke="#12062A" stroke-width="1.5"/></svg><h3>You post consistently</h3><p>At least weekly for the last three months, so your audience is around for the launch.</p></div>
+<div class="panel reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="2" y="2" width="68" height="68" rx="18" fill="#C4F27A" stroke="#12062A" stroke-width="2.5"/><rect x="12" y="16" width="48" height="36" rx="6" fill="#24104A" stroke="#12062A" stroke-width="2"/><path d="M26 28l-6 6 6 6M46 28l6 6-6 6M38 25l-4 18" stroke="#C4F27A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 58h24" stroke="#12062A" stroke-width="3" stroke-linecap="round"/></svg><h3>No coding needed</h3><p>You’ll build with today’s AI tools, with mentors who ship products for a living.</p></div>
+</div>
+
+<div class="head2 reveal" style="margin-top:clamp(72px,8vw,110px)"><div><p class="eyebrow">The payload</p><h2 style="margin-top:16px">What you’ll build</h2></div><p class="lead">One AI product, built around the question your followers ask most. Small, useful and yours.</p></div>
+<div class="builds" id="builds"></div>
+</div>
+</section>
+
+<!-- ============ PRICE: launch control ============ -->
+<style>
+.control{position:relative;isolation:isolate;overflow:hidden;padding:clamp(80px,10vw,128px) 0;background:radial-gradient(ellipse 70% 60% at 50% 30%,#6A2FA6 0%,#3D1677 55%,#220C4C 100%)}
+.ctl{display:grid;grid-template-columns:1fr 1.05fr;gap:0;overflow:hidden;border-radius:34px;border:3px solid var(--ink);box-shadow:0 0 0 12px #D7B5F7,0 0 0 15px var(--ink),0 24px 60px rgba(10,3,25,.5)}
+.ctl .left{background:#D7B5F7;color:var(--deep);padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:22px}
+.ctl .left h2{font-size:clamp(36px,4vw,56px)}
+.ctl .left p{color:#3C2463;font-size:17px}
+.fl2{display:flex;flex-direction:column;gap:8px}
+.fl2 label{font-size:14px;font-weight:600;color:#3C2463}
+.in{height:58px;width:100%;background:#fff;border:2.5px solid var(--ink);border-radius:14px;color:var(--deep);padding:0 16px;font:inherit;font-size:16px;box-shadow:0 4px 0 var(--ink)}
+.in:focus{outline:none;box-shadow:0 4px 0 var(--ink),0 0 0 4px rgba(88,93,255,.35)}
+.msg{font-size:15px;min-height:1.5em}
+.msg.ok{color:#1E6B3A}.msg.err{color:#A3123A}.msg.wait{color:#4A1F7A}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:14px;color:#4A1F7A;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.ctl .screen{background:#170A33;position:relative;padding:clamp(26px,3.6vw,46px);display:flex;flex-direction:column;justify-content:center;min-height:460px;border-left:3px solid var(--ink)}
+.screen::before{content:"";position:absolute;inset:14px;border-radius:22px;border:1.5px solid #3A2370;pointer-events:none}
+.screen .scan{position:absolute;right:-60px;bottom:-60px;width:320px;height:320px;opacity:.55;pointer-events:none}
+.scan .sweep{transform-origin:160px 160px;animation:sp 3s linear infinite}
+.idle{display:flex;flex-direction:column;gap:12px;max-width:340px;position:relative}
+.idle .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9C88C9}
+.idle p{font-size:22px;letter-spacing:-.01em;color:#EADFFF;line-height:1.3}
+.result{display:flex;flex-direction:column;gap:18px;position:relative}
+.prof{display:flex;align-items:center;gap:14px}
+.ava{width:60px;height:60px;border-radius:50%;background:var(--violet);border:2.5px solid var(--lime);display:grid;place-items:center;font-weight:700;font-size:22px;overflow:hidden;flex:none}
+.ava img{width:100%;height:100%;object-fit:cover}
+.pname{font-weight:600;font-size:18px}
+.pmeta{font-size:14px;color:#B8A5E0}
+.count{font-size:15px;color:#EADFFF}
+.count b{font-size:22px;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.chip{align-self:flex-start;background:var(--lime);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.price{font-size:clamp(56px,6.4vw,92px);font-weight:500;letter-spacing:-.05em;line-height:.95;color:#fff;font-variant-numeric:tabular-nums}
+.price s{font-size:20px;color:#8E7BB8;letter-spacing:0;margin-left:10px;font-weight:400}
+.rline{color:#CFC3EA;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .in{flex:1 1 210px;height:52px;background:#fff}
+.row .go{min-height:52px}
+.done{font-size:19px;color:#E7E5FF}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;display:inline-block;vertical-align:-2px;margin-right:8px;animation:sp 1s linear infinite}
+.pop{animation:pop .7s cubic-bezier(.2,.8,.2,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:900px){.ctl{grid-template-columns:1fr}.ctl .screen{border-left:0;border-top:3px solid var(--ink);min-height:380px}}
+</style>
+<section class="control" id="price" aria-labelledby="h-price">
+<svg class="scene" id="price-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="wrap">
+<form class="ctl reveal" id="checker" novalidate>
+<div class="left">
+<p class="eyebrow" style="color:#4A1F7A">Launch control</p>
+<h2 id="h-price">Find your launch price</h2>
+<p>Your price depends on how many followers you’ll launch to. Paste your Instagram profile and we’ll read your follower count.</p>
+<div class="fl2">
+<label for="ig">Your Instagram profile</label>
+<input class="in" id="ig" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="instagram.com/yourhandle" aria-describedby="ig-msg">
+<p class="msg" id="ig-msg" aria-live="polite"></p>
+<div class="row" id="fail" hidden><button class="go sm" type="button" id="retry">Try again<span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></span></button><button class="linkbtn" type="button" id="showManual">Enter your follower count instead</button></div>
+</div>
+<div class="fl2" id="manual" hidden>
+<label for="fol">Follower count</label>
+<input class="in" id="fol" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 48.2K">
+<p class="msg" id="fol-msg" aria-live="polite"></p>
+</div>
+</div>
+<div class="screen" aria-live="polite">
+<svg class="scan" viewBox="0 0 320 320" aria-hidden="true"><g fill="none" stroke="#5C3C96" stroke-width="1.5"><circle cx="160" cy="160" r="150"/><circle cx="160" cy="160" r="105"/><circle cx="160" cy="160" r="60"/><path d="M10 160h300M160 10v300"/></g><path class="sweep" d="M160 160L160 10A150 150 0 0 1 290 85z" fill="#C4F27A" fill-opacity=".14"/></svg>
+<div class="idle" id="idle"><span class="lbl" id="idle-lbl">Waiting for a profile</span><p id="idle-txt">Your price appears here once we’ve read your profile.</p></div>
+<div class="result" id="result" hidden>
+<div class="prof"><div class="ava" id="ava"></div><div><div class="pname" id="p-name"></div><div class="pmeta" id="p-meta"></div></div></div>
+<p class="count"><b id="p-count">0</b> followers</p>
+<span class="chip" id="r-tier"></span>
+<p class="price" id="r-price"></p>
+<p class="rline" id="r-line"></p>
+<div id="r-form" style="display:flex;flex-direction:column;gap:10px">
+<div class="row"><label for="em" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Email</label><input class="in" id="em" type="email" autocomplete="email" placeholder="you@email.com"><button class="go sm" type="button" id="send"><span id="send-t">Apply</span><span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+<p class="msg" id="em-msg" style="color:#FFB4C4"></p>
+</div>
+<p class="done" id="r-done" hidden></p>
+</div>
+</div>
+</form>
+</div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<style>
+.faqs{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px 80px;align-items:start}
+@media(max-width:860px){.faqs{grid-template-columns:1fr}}
+details{border-top:2px solid #3A2370;padding:20px 0}
+details:last-of-type{border-bottom:2px solid #3A2370}
+summary{cursor:pointer;font-size:20px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#2A1352;border:1.5px solid #4A2D80;color:var(--lime);font-size:22px;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);margin-top:10px;max-width:62ch}
+</style>
+<section class="space" id="faq" aria-labelledby="h-faq" style="background:#1D0A42">
+<div class="wrap faqs">
+<div class="reveal"><p class="eyebrow">Before you launch</p><h2 id="h-faq" style="margin-top:16px">Questions</h2></div>
+<div class="reveal">
+<details><summary>Do I need to know how to code?</summary><p>No. You’ll build with AI app builders and tools, guided step by step in live sessions and by your mentor.</p></details>
+<details><summary>How is my follower count checked?</summary><p>Paste your profile link and we read your public follower count from Instagram. Your price for that tier shows up straight away.</p></details>
+<details><summary>Why does the price depend on followers?</summary><p>Your audience is who the product launches to, so the program is priced by audience size. Under 30K, you can join the waitlist for a later cohort.</p></details>
+<details><summary>Who owns what I build?</summary><p>You do: the product, its users and anything it earns.</p></details>
+<details><summary>When does it start?</summary><p>Cohort 1 starts on 1 March 2027 with 50 seats. Applications open in January.</p></details>
+</div>
+</div>
+</section>
+
+<!-- ============ END ============ -->
+<style>
+.end{position:relative;isolation:isolate;overflow:hidden;min-height:92svh;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(ellipse 80% 70% at 50% 20%,#8B47C9 0%,#5A2496 45%,#2A0F5A 100%)}
+.end .pod{position:absolute;left:50%;top:9%;width:clamp(150px,15vw,230px);translate:-50% 0;z-index:-1;animation:lift 6s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+.end .pod svg{width:100%;height:auto;overflow:visible}
+.end .inner{display:flex;flex-direction:column;align-items:center;gap:30px;padding:36vh 18px 18vh}
+.end h2{font-size:clamp(44px,6vw,92px);max-width:14ch}
+</style>
+<section class="end" aria-labelledby="h-end">
+<svg class="scene" id="end-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="pod" aria-hidden="true"><svg viewBox="0 0 340 360"><use href="#pod"/></svg></div>
+<div class="inner">
+<h2 id="h-end">Your followers already asked. Build the answer.</h2>
+<a class="go" href="#price">Check your price<span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<p class="src" style="color:#E3D6FA">Cohort 1 · starts 1 March 2027 · 50 seats</p>
+</div>
+</section>
+</main>
+
+<style>
+footer{background:#12062A;color:#A893D4;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;padding-block:30px}
+.admin{background:none;border:1.5px solid #3A2370;color:#CFC3EA;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.list{padding-bottom:40px}.list table{width:100%;border-collapse:collapse;font-size:14px;color:#EADFFF}.list th,.list td{text-align:left;padding:10px 8px;border-bottom:1px solid #3A2370}
+</style>
+<footer>
+<div class="wrap foot">
+<span style="display:flex;align-items:center;gap:10px;color:#fff"><svg width="30" height="18" aria-hidden="true"><use href="#at-logo"/></svg>Airtribe · Creator Launchpad</span>
+<span>Sources: BCG “From Content to Commerce” (2025) · 13Labs (2026) · upGrowth (2026) · Socialinsider (2026)</span>
+<button class="admin" id="admin" type="button" hidden>View sign-ups</button>
+</div>
+<div class="wrap list" id="list" hidden></div>
+</footer>
+
+<script>
+{
+// ---------- Settings for your own deployment ----------
+// GET  FOLLOWERS_API?handle=<name>  -> { handle, name, followers, avatar }
+// POST SIGNUP_API  (JSON)           -> 200 when saved
+const FOLLOWERS_API = '/api/followers';
+const SIGNUP_API = '/api/signup';
+
+const $ = (id) => document.getElementById(id);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INK = '#12062A';
+
+// ================= Illustration kit =================
+function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const f = (n) => n.toFixed(1);
+const P = (pts) => pts.map((q) => f(q[0]) + ',' + f(q[1])).join(' ');
+const TONES = {
+  dark: { b: '#2B1748', h: '#3C2563', d: '#1C0E33' },
+  plum: { b: '#4A2380', h: '#5E2F9E', d: '#371863' },
+  purple: { b: '#8B52D9', h: '#A877F0', d: '#6C3BBA' },
+  far: { b: '#5A2B97', h: '#6B37AE', d: '#4B2280' },
+};
+function rock(x, y, r, R, tone) {
+  const T = TONES[tone]; const n = 7 + Math.floor(R() * 4); const pts = [];
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + R() * 0.45; const rr = r * (0.72 + R() * 0.36); pts.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.84]); }
+  const hx = x - r * 0.18, hy = y - r * 0.2;
+  const hi = pts.map(([px, py]) => [hx + (px - x) * 0.62, hy + (py - y) * 0.56]);
+  const c = [x + r * 0.1, y + r * 0.12];
+  const sw = r > 40 ? 2.4 : 1.8;
+  let s = `<polygon points="${P(pts)}" fill="${T.b}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+  s += `<polygon points="${P(hi)}" fill="${T.h}" stroke="${INK}" stroke-width="1.1" stroke-opacity=".55" stroke-linejoin="round"/>`;
+  const used = new Set();
+  for (let k = 0; k < (r > 30 ? 4 : 2); k++) { const i = Math.floor(R() * n); if (used.has(i)) continue; used.add(i); const v = pts[i]; s += `<line x1="${f(c[0])}" y1="${f(c[1])}" x2="${f(v[0])}" y2="${f(v[1])}" stroke="${INK}" stroke-opacity=".55" stroke-width="1.2"/>`; }
+  if (r > 28) s += `<ellipse cx="${f(x + r * 0.28)}" cy="${f(y + r * 0.32)}" rx="${f(r * 0.17)}" ry="${f(r * 0.1)}" fill="${T.d}" stroke="${INK}" stroke-opacity=".65" stroke-width="1.2"/>`;
+  return s;
+}
+function prism(x, y, w, h, d, rot, c) {
+  const top = [[x, y], [x + d, y - d * 0.6], [x + w + d, y - d * 0.6], [x + w, y]];
+  const side = [[x + w, y], [x + w + d, y - d * 0.6], [x + w + d, y + h - d * 0.6], [x + w, y + h]];
+  return `<g transform="rotate(${rot} ${f(x + w / 2)} ${f(y + h / 2)})"><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${c[0]}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><polygon points="${P(top)}" fill="${c[1]}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><polygon points="${P(side)}" fill="${c[2]}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/></g>`;
+}
+const LIME = ['#C4F27A', '#E2FFB0', '#9DD158'], LILAC = ['#D9B8FF', '#F1E2FF', '#B48BEB'], BUTTER = ['#FFD66B', '#FFEBAA', '#E8B640'], PEACH = ['#FF9E7A', '#FFC6AE', '#E27752'];
+function gem(x, y, r) { // faceted lime ball
+  const o = [], inn = [];
+  for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 - Math.PI / 2; o.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); }
+  for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 - Math.PI / 2 + 0.2; inn.push([x - r * 0.08 + Math.cos(a) * r * 0.48, y - r * 0.06 + Math.sin(a) * r * 0.48]); }
+  let s = `<polygon points="${P(o)}" fill="#BEEE72" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><polygon points="${P(inn)}" fill="#DDFCA6" stroke="${INK}" stroke-width="1.3" stroke-opacity=".7" stroke-linejoin="round"/>`;
+  inn.forEach((p, i) => { const q = o[(i * 2 + 0) % 10]; s += `<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="${INK}" stroke-opacity=".6" stroke-width="1.2"/>`; });
+  return s;
+}
+function surface(cx, cy, r, R, light) { // a planet edge with craters
+  const base = light ? '#9A62E6' : '#7A43C9', top = light ? '#B07CF2' : '#8F55DD';
+  let s = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${base}" stroke="${INK}" stroke-width="2.6"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r - 26}" fill="${top}" stroke="${INK}" stroke-width="1.4" stroke-opacity=".6"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r - 70}" fill="${base}" stroke="${INK}" stroke-width="1.2" stroke-opacity=".4"/>`;
+  for (let i = 0; i < 14; i++) {
+    const a = -Math.PI / 2 + (R() - 0.5) * 1.9; const d = r - 30 - R() * 140;
+    const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d, w = 14 + R() * 34;
+    s += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(w)}" ry="${f(w * 0.42)}" fill="#5E2AA8" stroke="${INK}" stroke-width="1.3" stroke-opacity=".7" transform="rotate(${f((a + Math.PI / 2) * 57.3)} ${f(x)} ${f(y)})"/>`;
+  }
+  return s;
+}
+function stars(R, n, w, h, op = 0.7) {
+  let s = '';
+  for (let i = 0; i < n; i++) s += `<circle cx="${f(R() * w)}" cy="${f(R() * h)}" r="${f(0.6 + R() * 1.6)}" fill="#fff" opacity="${f(0.25 + R() * op)}"/>`;
+  return s;
+}
+const layer = (depth, inner) => `<g data-depth="${depth}"><g>${inner}</g></g>`;
+const flo = (cls, inner) => `<g class="fl ${cls}">${inner}</g>`;
+
+// ---------- Hero scene ----------
+function heroScene() {
+  const R = rng(7);
+  let far = stars(R, 70, 1600, 1000, 0.5);
+  [[205, 128, 14], [480, 215, 10], [600, 175, 13], [1330, 455, 12], [1420, 540, 18], [1130, 455, 11], [905, 690, 14], [272, 630, 9], [1560, 640, 12]].forEach(([x, y, r]) => { far += flo('', rock(x, y, r, R, 'far')); });
+  let mid = '';
+  mid += flo('b', rock(540, 225, 44, R, 'plum'));
+  mid += flo('c', rock(1450, 390, 30, R, 'plum'));
+  mid += flo('', prism(645, 255, 14, 42, 8, 12, LILAC));
+  mid += flo('b', prism(400, 240, 20, 14, 8, -10, LILAC));
+  mid += flo('c', prism(1090, 165, 26, 18, 12, 22, LIME));
+  mid += flo('d', prism(1300, 560, 58, 14, 10, -14, LILAC));
+  mid += flo('', prism(385, 515, 38, 26, 14, 18, LILAC));
+  mid += flo('b', rock(1270, 640, 22, R, 'dark'));
+  mid += flo('c', rock(915, 690, 26, R, 'purple'));
+  let near = '';
+  near += flo('c', rock(880, 95, 92, R, 'dark'));
+  near += flo('b', rock(1540, 110, 80, R, 'dark'));
+  near += flo('', rock(1500, 220, 46, R, 'dark'));
+  near += flo('d', rock(1110, 640, 76, R, 'dark'));
+  near += flo('b', rock(1240, 612, 40, R, 'dark'));
+  near += flo('', rock(30, 330, 70, R, 'purple'));
+  near += flo('c', rock(40, 445, 30, R, 'purple'));
+  near += flo('b', rock(1520, 900, 90, R, 'purple'));
+  let ground = surface(260, 1540, 900, rng(3), false);
+  ground += rock(500, 880, 110, R, 'dark') + rock(640, 960, 70, R, 'dark');
+  let gemL = flo('d', gem(190, 870, 78));
+  $('hero-scene').innerHTML = layer(0.15, far) + layer(0.45, mid) + layer(0.3, ground) + layer(0.9, near) + layer(1.1, gemL);
+}
+
+// ---------- Story scene ----------
+function storyScene() {
+  const R = rng(21);
+  let far = stars(R, 90, 1600, 1000, 0.6);
+  [[180, 260, 16], [420, 120, 12], [760, 330, 10], [1150, 150, 14], [1400, 300, 12], [1280, 760, 16], [690, 720, 11]].forEach(([x, y, r]) => { far += flo('', rock(x, y, r, R, 'far')); });
+  let mid = flo('b', rock(560, 160, 38, R, 'plum')) + flo('', prism(690, 120, 22, 16, 10, 20, LIME)) + flo('c', prism(1080, 820, 56, 14, 10, -12, LILAC)) + flo('d', rock(1230, 650, 30, R, 'plum')) + flo('', prism(300, 780, 16, 40, 8, -8, LILAC)) + flo('b', rock(1180, 880, 24, R, 'purple'));
+  let near = flo('c', rock(820, -10, 100, R, 'dark')) + flo('b', rock(1380, 820, 90, R, 'dark')) + flo('', rock(1520, 760, 46, R, 'dark')) + flo('d', rock(80, 120, 60, R, 'purple'));
+  let ground = surface(-120, 1700, 980, rng(5), false) + rock(420, 900, 90, R, 'dark');
+  $('story-scene').innerHTML = layer(0.15, far) + layer(0.4, mid) + layer(0.3, ground) + layer(0.85, near);
+}
+
+// ---------- Light scenes for the content sections ----------
+function dust(id, seed, w, h, items) {
+  const R = rng(seed);
+  let s = stars(R, 60, w, h, 0.45);
+  items.forEach((it) => {
+    if (it[0] === 'r') s += flo(it[4] || '', rock(it[1], it[2], it[3], R, it[5] || 'plum'));
+    if (it[0] === 'p') s += flo(it[4] || '', prism(it[1], it[2], it[3], it[3] * 0.7, it[3] * 0.4, it[5] || 15, it[6] || LIME));
+    if (it[0] === 'g') s += flo(it[4] || '', gem(it[1], it[2], it[3]));
+  });
+  $(id).innerHTML = layer(0.25, s);
+}
+
+// ---------- Cockpit worlds ----------
+const WORLDS = [
+  { name: 'Find It', wk: 'Weeks 1–2', w: [1, 2], sub: 'Turn your most-asked question into a product idea.',
+    list: ['Pull your top questions from comments, DMs and polls', 'Pick the one your followers would pay to solve', 'Test it with a story poll before you build'],
+    sky: ['#2A1E85', '#6A4FDB', '#B08CF0'], back: '#7B4CCB', mtnA: '#5B2FA0', mtnB: '#4A2486', ground: ['#2BB5A0', '#1F9483'], feat: 'stars' },
+  { name: 'Build It', wk: 'Weeks 3–8', w: [3, 4, 5, 6, 7, 8], sub: 'Build it with AI tools in live sessions, with a mentor every week.',
+    list: ['Build with AI app builders, live, step by step', 'A weekly review with a mentor who ships products', 'A working version you can share with a few followers'],
+    sky: ['#3474D8', '#7EB0F2', '#CFE3FF'], back: '#F2A06A', mtnA: '#E0763D', mtnB: '#C85F2C', ground: ['#F4B983', '#DB8E55'], feat: 'blocks' },
+  { name: 'Get It Ready', wk: 'Weeks 9–10', w: [9, 10], sub: 'Price it, give it a page, plan the launch content.',
+    list: ['Set your price and take payments', 'A simple landing page for your product', 'Launch reels and stories planned for your channel'],
+    sky: ['#FF7F86', '#FFA98A', '#FFE29A'], back: '#B57AE6', mtnA: '#8E4FC9', mtnB: '#6E35AE', ground: ['#5B2CA6', '#47208A'], feat: 'sun' },
+  { name: 'Launch It', wk: 'Weeks 11–12', w: [11, 12], sub: 'Release it to your followers. Show the results at demo day.',
+    list: ['Release it to your followers', 'Track sign-ups, users and revenue', 'Present what happened at demo day'],
+    sky: ['#0D0726', '#25105A', '#4A2696'], back: '#3A1C78', mtnA: '#2B1458', mtnB: '#200E45', ground: ['#585DFF', '#3F43D9'], feat: 'rocket' },
+];
+function land(i, uid) {
+  const W = WORLDS[i], R = rng(100 + i);
+  const id = 'sk' + uid + i;
+  let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${W.sky[0]}"/><stop offset=".6" stop-color="${W.sky[1]}"/><stop offset="1" stop-color="${W.sky[2]}"/></linearGradient></defs>`;
+  s += `<rect width="1000" height="620" fill="url(#${id})"/>`;
+  if (W.feat === 'stars' || W.feat === 'rocket') s += stars(R, 90, 1000, 380, 0.75);
+  if (W.feat === 'stars') {
+    const c1 = [[140, 100], [215, 55], [270, 140], [190, 190]], c2 = [[740, 180], [790, 80], [860, 140], [825, 45]];
+    [c1, c2].forEach((c) => { s += `<polyline points="${P(c)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 6"/>`; });
+    [...c1, ...c2].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="10" fill="#fff" opacity=".18"/><circle cx="${x}" cy="${y}" r="3.6" fill="#fff"/>`; });
+  }
+  if (W.feat === 'blocks') {
+    s += `<circle cx="820" cy="90" r="38" fill="#FFF3C4" stroke="${INK}" stroke-width="2" opacity=".95"/>`;
+    s += flo('', prism(140, 110, 40, 30, 18, -10, LIME)) + flo('b', prism(240, 45, 28, 20, 12, 14, LILAC)) + flo('c', prism(720, 160, 50, 18, 12, -6, BUTTER)) + flo('d', prism(200, 180, 22, 22, 10, 20, PEACH));
+  }
+  if (W.feat === 'sun') {
+    for (let k = 0; k < 4; k++) s += `<circle cx="500" cy="400" r="${150 + k * 46}" fill="none" stroke="#FFF1C9" stroke-opacity="${0.5 - k * 0.1}" stroke-width="2"/>`;
+    s += `<circle cx="500" cy="400" r="130" fill="#FFD66B" stroke="${INK}" stroke-width="2.4"/><path d="M400 330h200M384 360h232M376 390h248" stroke="#FFB84A" stroke-width="6"/>`;
+  }
+  if (W.feat === 'rocket') {
+    s += `<circle cx="500" cy="1380" r="980" fill="${W.ground[0]}" stroke="${INK}" stroke-width="2.6"/><circle cx="500" cy="1380" r="950" fill="none" stroke="#9EA1FF" stroke-width="2" stroke-opacity=".7"/>`;
+    s += `<path d="M640 400C610 300 600 230 640 150" fill="none" stroke="#C4F27A" stroke-width="10" stroke-linecap="round" opacity=".9"/><path d="M640 400C610 300 600 230 640 150" fill="none" stroke="${INK}" stroke-width="1.5" stroke-dasharray="2 10"/>`;
+    s += `<g transform="translate(640 150) rotate(12)"><path d="M0-46c16 14 20 40 14 62H-14c-6-22-2-48 14-62z" fill="#F1E2FF" stroke="${INK}" stroke-width="2"/><circle cy="-14" r="7" fill="#585DFF" stroke="${INK}" stroke-width="2"/><path d="M-14 6l-12 18 12-4zM14 6l12 18-12-4z" fill="#FF9E7A" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M-8 18l8 18 8-18z" fill="#FFD66B" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/></g>`;
+    for (let k = 0; k < 6; k++) s += flo(['', 'b', 'c', 'd'][k % 4], rock(120 + k * 160 + R() * 40, 120 + R() * 200, 10 + R() * 16, R, 'dark'));
+    return s;
+  }
+  // back range
+  const back = [[0, 360]]; for (let x = 0; x <= 1000; x += 100) back.push([x, 300 + R() * 70]); back.push([1000, 420], [0, 420]);
+  s += `<polygon points="${P(back)}" fill="${W.back}" stroke="${INK}" stroke-width="2" stroke-linejoin="round" opacity=".9"/>`;
+  // cliffs left and right
+  const L = [[0, 160], [120, 200], [220, 300], [300, 420], [0, 440]];
+  const Rr = [[1000, 180], [880, 210], [780, 320], [700, 420], [1000, 440]];
+  s += `<polygon points="${P(L)}" fill="${W.mtnA}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><polyline points="40,190 140,300 190,430" fill="none" stroke="${INK}" stroke-opacity=".5" stroke-width="1.4"/><polygon points="0,160 120,200 70,330 0,360" fill="${W.mtnB}" stroke="${INK}" stroke-width="1.4" stroke-opacity=".6"/>`;
+  s += `<polygon points="${P(Rr)}" fill="${W.mtnA}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><polyline points="950,200 840,320 800,430" fill="none" stroke="${INK}" stroke-opacity=".5" stroke-width="1.4"/><polygon points="1000,180 880,210 940,350 1000,370" fill="${W.mtnB}" stroke="${INK}" stroke-width="1.4" stroke-opacity=".6"/>`;
+  // ground
+  s += `<path d="M0 420H1000V620H0Z" fill="${W.ground[0]}" stroke="${INK}" stroke-width="2.4"/><path d="M0 470C200 455 380 480 560 462S860 450 1000 470V620H0Z" fill="${W.ground[1]}" stroke="${INK}" stroke-width="1.6" stroke-opacity=".7"/>`;
+  if (W.feat === 'stars') s += `<path d="M260 440h110M520 452h170M720 438h80" stroke="#8FF0DE" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+  return s;
+}
+const svgWrap = (inner) => `<svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice">${inner}</svg>`;
+
+// ---------- Build cards ----------
+const BUILDS = [
+  ['“How much should I invest?”', 'SIP and tax calculator', '#C9C6FF', LIME],
+  ['“Can you make me a plan?”', 'Workout or meal planner', '#FF9E7A', LILAC],
+  ['“What can I cook with this?”', 'Fridge-to-recipe tool', '#FFD66B', PEACH],
+  ['“Can you check my resume?”', 'Resume and interview coach', '#8FE3CF', BUTTER],
+  ['“Plan my 4 days in Goa?”', 'Trip-itinerary builder', '#F3EFE6', LIME],
+  ['“Which shade suits me?”', 'Shade and product finder', '#F2A7C3', LILAC],
+];
+
+// ================= Render illustration =================
+heroScene(); storyScene();
+dust('why-scene', 31, 1600, 900, [['r', 120, 140, 40, 'b'], ['p', 1450, 120, 26, '', 20], ['r', 1500, 760, 54, 'c', 'dark'], ['g', 90, 780, 40, 'd'], ['r', 820, 60, 18, ''], ['p', 300, 820, 22, 'c', -12, LILAC]]);
+dust('who-scene', 41, 1600, 900, [['r', 1500, 120, 46, 'c'], ['p', 80, 300, 24, 'b', 14, LILAC], ['r', 60, 820, 60, '', 'dark'], ['g', 1520, 600, 34, 'd'], ['r', 900, 860, 22, 'b']]);
+dust('price-scene', 51, 1600, 1000, [['r', 90, 130, 56, 'b', 'dark'], ['p', 1480, 160, 30, 'c', 18], ['g', 1500, 860, 56, 'd'], ['r', 140, 880, 40, '', 'purple'], ['r', 1330, 70, 20, 'b'], ['p', 760, 940, 26, '', -10, LILAC]]);
+(() => { const R = rng(61); let s = stars(R, 120, 1600, 700, 0.7) + surface(800, 2350, 1500, rng(9), true); s += flo('b', rock(220, 260, 50, R, 'dark')) + flo('c', rock(1380, 220, 64, R, 'dark')) + flo('', prism(380, 520, 28, 20, 12, 16, LIME)) + flo('d', prism(1220, 560, 60, 14, 10, -12, LILAC)) + flo('', gem(1460, 760, 46)); $('end-scene').innerHTML = layer(0.3, s); })();
+$('builds').innerHTML = BUILDS.map(([q, b, bg, c], i) => `<div class="bd reveal" style="background:${bg}"><svg viewBox="0 0 66 66" aria-hidden="true">${prism(14, 26, 26, 24, 14, i % 2 ? 10 : -8, c)}</svg><span class="q">${q}</span><b>${b}</b></div>`).join('');
+
+// hero headline: split into words
+document.querySelectorAll('[data-words]').forEach((el) => {
+  el.setAttribute('aria-label', el.textContent);
+  let i = 0;
+  el.innerHTML = el.innerHTML.split('<br>').map((line) => line.trim().split(' ').map((w) => `<span class="w" aria-hidden="true" style="animation-delay:${0.15 + (i++) * 0.06}s">${w}</span>`).join(' ')).join('<br>');
+});
+
+// ================= Motion =================
+const header = $('top-bar');
+let mx = 0, my = 0, tx = 0, ty = 0;
+addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+const scenes = [...document.querySelectorAll('svg.scene')];
+const heroPod = $('hero-pod');
+function frame() {
+  tx += (mx - tx) * 0.05; ty += (my - ty) * 0.05;
+  const vh = innerHeight;
+  for (const sc of scenes) {
+    const r = sc.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) continue;
+    const rel = (r.top + r.height / 2 - vh / 2) / vh; // -1..1 around centre
+    sc.querySelectorAll(':scope > g[data-depth]').forEach((g) => {
+      const d = +g.dataset.depth;
+      g.setAttribute('transform', `translate(${f(-tx * d * 46)} ${f(-ty * d * 30 + rel * d * 120)})`);
+    });
+  }
+  const hs = Math.min(scrollY, vh);
+  heroPod.style.transform = `translate(${f(-tx * 30)}px, ${f(-ty * 22 - hs * 0.35)}px)`;
+  requestAnimationFrame(frame);
+}
+if (!REDUCED) requestAnimationFrame(frame);
+addEventListener('scroll', () => header.classList.toggle('solid', scrollY > innerHeight * 0.85), { passive: true });
+
+// ---------- Story: pinned beats ----------
+const story = $('story'), beats = [...document.querySelectorAll('.beat')], segs = [...document.querySelectorAll('#segs b')], sPod = $('story-pod');
+let beatNow = 0;
+function onStory() {
+  const r = story.getBoundingClientRect();
+  const total = r.height - innerHeight;
+  const p = Math.min(1, Math.max(0, -r.top / total));
+  const k = Math.min(beats.length - 1, Math.floor(p * beats.length));
+  segs.forEach((b, i) => { b.style.width = Math.min(100, Math.max(0, (p * beats.length - i) * 100)) + '%'; });
+  if (k !== beatNow) {
+    beatNow = k;
+    beats.forEach((b, i) => b.classList.toggle('on', i === k));
+    sPod.style.left = beats[k].dataset.pod + '%';
+    sPod.style.transform = k === 3 ? (innerWidth <= 1000 ? 'translateY(-12%) scale(.62)' : 'translateY(-54%) scale(.42)') : `rotate(${k % 2 ? 8 : -6}deg)`;
+  }
+}
+addEventListener('scroll', onStory, { passive: true }); onStory();
+
+// ---------- Cockpit ----------
+let stage = 0;
+const weeksEl = $('weeks'); weeksEl.innerHTML = Array.from({ length: 12 }, (_, i) => `<i>${i + 1}</i>`).join('');
+$('dots').innerHTML = WORLDS.map((w, i) => `<button type="button" role="tab" aria-label="${w.name}"></button>`).join('');
+const dotEls = [...document.querySelectorAll('#dots button')];
+let uid = 0;
+function paint(el, i) {
+  const n = document.createElement('div'); n.className = 'layer'; n.style.opacity = '0';
+  n.innerHTML = svgWrap(land(i, ++uid)); el.appendChild(n);
+  requestAnimationFrame(() => requestAnimationFrame(() => { n.style.opacity = '1'; }));
+  const old = [...el.children].slice(0, -1); setTimeout(() => old.forEach((o) => o.remove()), 850);
+}
+function setStage(i, first) {
+  stage = (i + WORLDS.length) % WORLDS.length;
+  const W = WORLDS[stage];
+  paint($('win-c'), stage); paint($('win-l'), (stage + 3) % 4); paint($('win-r'), (stage + 1) % 4);
+  $('h-stage').textContent = W.name; $('st-wk').textContent = W.wk; $('st-sub').textContent = W.sub;
+  $('st-list').innerHTML = W.list.map((x) => `<li>${x}</li>`).join('');
+  [...weeksEl.children].forEach((c, k) => c.classList.toggle('on', W.w.includes(k + 1)));
+  dotEls.forEach((d, k) => { d.classList.toggle('on', k === stage); d.setAttribute('aria-selected', k === stage); });
+  const bl = $('blip'); const ang = (-60 + stage * 40) * Math.PI / 180; bl.setAttribute('cx', f(200 + Math.sin(ang) * 120)); bl.setAttribute('cy', f(70 - Math.cos(ang) * 60));
+  if (!first) { $('detail').classList.remove('on'); $('explore').textContent = 'Explore'; $('explore').setAttribute('aria-expanded', 'false'); }
+}
+setStage(0, true);
+$('prev').onclick = () => setStage(stage - 1);
+$('next').onclick = () => setStage(stage + 1);
+dotEls.forEach((d, k) => { d.onclick = () => setStage(k); });
+$('explore').onclick = () => { const on = $('detail').classList.toggle('on'); $('explore').textContent = on ? 'Close' : 'Explore'; $('explore').setAttribute('aria-expanded', String(on)); };
+let sx = null;
+$('windows').addEventListener('pointerdown', (e) => { sx = e.clientX; });
+$('windows').addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) setStage(stage + (e.clientX < sx ? 1 : -1)); sx = null; });
+addEventListener('keydown', (e) => { const r = $('how').getBoundingClientRect(); if (r.top < innerHeight / 2 && r.bottom > innerHeight / 2 && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { if (e.key === 'ArrowRight') setStage(stage + 1); if (e.key === 'ArrowLeft') setStage(stage - 1); } });
+
+// ---------- Reveal on scroll ----------
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.08 + 's'; io.observe(el); });
+
+// ================= Price check =================
+const RESERVED = ['p', 'reel', 'reels', 'tv', 'stories', 'explore', 'accounts', 'direct', 'about', 'legal', 'developer'];
+function parseHandle(raw) {
+  const s = (raw || '').trim();
+  if (!s) return { status: 'empty' };
+  let h;
+  const m = s.match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:instagram\.com|instagr\.am)\/([^\/?#\s]+)(?:[\/?#].*)?$/i);
+  if (m) { h = m[1]; if (RESERVED.includes(h.toLowerCase())) return { status: 'post' }; }
+  else if (/instagram\.com|instagr\.am/i.test(s)) return { status: 'bad' };
+  else if (/^@?[A-Za-z0-9._]+$/.test(s)) h = s;
+  else return { status: 'bad' };
+  h = h.replace(/^@/, '').toLowerCase();
+  const ok = h.length <= 30 && /^[a-z0-9._]+$/.test(h) && !h.startsWith('.') && !h.endsWith('.') && !h.includes('..');
+  return ok ? { status: 'ok', handle: h } : { status: 'bad' };
+}
+function parseFollowers(raw) {
+  const s = (raw || '').trim().toLowerCase().replace(/[,\s]/g, '').replace(/followers?$/, '');
+  if (!s) return null;
+  const m = s.match(/^(\d+(?:\.\d+)?)(k|m|l|lakh|lac)?$/);
+  if (!m) return NaN;
+  let n = parseFloat(m[1]);
+  if (m[2] === 'k') n *= 1e3; else if (m[2] === 'm') n *= 1e6; else if (m[2]) n *= 1e5;
+  return Math.round(n);
+}
+const tierOf = (n) => (n < 30000 ? 'waitlist' : n < 100000 ? 'mid' : 'top');
+const TIER = {
+  waitlist: { label: 'Under 30K · Waitlist', price: 'Waitlist', line: 'Cohort 1 is for creators with 30K+ followers. Leave your email and we’ll tell you when you qualify.', cta: 'Join waitlist' },
+  mid: { label: '30K–100K tier', price: '₹74,999', line: '12 weeks, live. Cohort 1 starts 1 March 2027. No-cost EMI available.', cta: 'Apply' },
+  top: { label: '100K+ tier', price: '₹1,49,999', was: '₹1,75,000', line: '12 weeks, live. Cohort 1 starts 1 March 2027. No-cost EMI available.', cta: 'Apply' },
+};
+const fmt = (n) => n.toLocaleString('en-IN');
+const msg = (el, t, c) => { el.textContent = t; el.className = 'msg ' + (c || ''); };
+
+let profile = null, lookupId = 0, timer = 0, lastHandle = '';
+
+function idle(lbl, txt, scanning) {
+  $('result').hidden = true; $('idle').hidden = false;
+  $('idle-lbl').textContent = lbl; $('idle-txt').textContent = txt;
+  document.querySelector('.scan').style.opacity = scanning ? '1' : '.55';
+}
+function countUp(el, to) {
+  if (REDUCED) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(), dur = 1100;
+  const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function showResult() {
+  if (!profile) return;
+  const t = TIER[tierOf(profile.followers)];
+  $('idle').hidden = true; const res = $('result'); res.hidden = false;
+  res.classList.remove('pop'); void res.offsetWidth; res.classList.add('pop');
+  const ava = $('ava'); ava.textContent = '';
+  if (profile.avatar && /^https:\/\//.test(profile.avatar)) { const img = new Image(); img.alt = ''; img.referrerPolicy = 'no-referrer'; img.src = profile.avatar; img.onerror = () => { ava.textContent = profile.handle[0].toUpperCase(); }; ava.appendChild(img); }
+  else ava.textContent = profile.handle[0].toUpperCase();
+  $('p-name').textContent = profile.name || '@' + profile.handle;
+  $('p-meta').textContent = '@' + profile.handle + (profile.source === 'self-reported' ? ' · count to be confirmed' : ' · read from Instagram');
+  countUp($('p-count'), profile.followers);
+  $('r-tier').textContent = t.label;
+  const pr = $('r-price'); pr.textContent = t.price;
+  if (t.was) { const s = document.createElement('s'); s.textContent = t.was; pr.appendChild(s); }
+  $('r-line').textContent = t.line;
+  $('send-t').textContent = t.cta;
+  $('r-form').hidden = false; $('r-done').hidden = true; msg($('em-msg'), '');
+}
+
+async function lookup(handle) {
+  const id = ++lookupId; lastHandle = handle;
+  $('fail').hidden = true; $('manual').hidden = true;
+  $('ig-msg').className = 'msg wait'; $('ig-msg').innerHTML = '<span class="spin"></span>';
+  $('ig-msg').append('Reading @' + handle + ' on Instagram…');
+  idle('Scanning', 'Reading @' + handle + '’s followers…', true);
+  let data = null, status = 0;
+  for (let attempt = 0; attempt < 2 && !data; attempt++) {
+    try {
+      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 12000);
+      const r = await fetch(FOLLOWERS_API + '?handle=' + encodeURIComponent(handle), { signal: ctl.signal, headers: { Accept: 'application/json' } });
+      clearTimeout(to); status = r.status;
+      if (r.ok && /json/.test(r.headers.get('content-type') || '')) { const j = await r.json(); if (Number.isFinite(j.followers)) data = j; }
+      if (status === 404 && /json/.test(r.headers.get('content-type') || '')) break;
+    } catch (e) { status = 0; }
+    if (id !== lookupId) return;
+  }
+  if (id !== lookupId) return;
+  if (data) {
+    profile = { handle: String(data.handle || handle).toLowerCase(), name: String(data.name || ''), followers: Math.round(data.followers), avatar: String(data.avatar || ''), source: 'instagram' };
+    msg($('ig-msg'), '✓ Found @' + profile.handle + ' on Instagram', 'ok');
+    showResult();
+  } else {
+    profile = null;
+    msg($('ig-msg'), status === 404 ? 'We couldn’t find @' + handle + ' on Instagram. Check the link.' : 'Instagram didn’t respond just now. Try again in a moment.', 'err');
+    $('fail').hidden = false;
+    idle('No signal', 'We couldn’t read this profile yet.', false);
+  }
+}
+function manual() {
+  const n = parseFollowers($('fol').value);
+  if (n === null) { msg($('fol-msg'), ''); profile = null; idle('Waiting', 'Enter your follower count to see your price.', false); return; }
+  if (Number.isNaN(n)) { msg($('fol-msg'), 'Enter a number like 48200, 48.2K or 1.2M.', 'err'); profile = null; return; }
+  msg($('fol-msg'), '');
+  profile = { handle: lastHandle, name: '', followers: n, avatar: '', source: 'self-reported' };
+  showResult();
+}
+
+$('ig').addEventListener('input', () => {
+  clearTimeout(timer); lookupId++;
+  const p = parseHandle($('ig').value);
+  profile = null; $('fail').hidden = true; $('manual').hidden = true;
+  idle('Waiting for a profile', 'Your price appears here once we’ve read your profile.', false);
+  if (p.status === 'empty') return msg($('ig-msg'), '');
+  if (p.status === 'post') return msg($('ig-msg'), 'That’s a post or reel. Paste your profile link instead.', 'err');
+  if (p.status === 'bad') return msg($('ig-msg'), 'That doesn’t look like an Instagram profile. Try instagram.com/yourhandle.', 'err');
+  msg($('ig-msg'), 'Found @' + p.handle, 'wait');
+  timer = setTimeout(() => lookup(p.handle), 500);
+});
+$('retry').onclick = () => { if (lastHandle) lookup(lastHandle); };
+$('showManual').onclick = () => { $('manual').hidden = false; $('fol').focus(); };
+$('fol').addEventListener('input', manual);
+$('checker').addEventListener('submit', (e) => e.preventDefault());
+
+// ---------- Saving a sign-up ----------
+async function cap(name) { try { return window.claude && claude.use ? await claude.use(name) : null; } catch (e) { return null; } }
+async function save(rec) {
+  try {
+    const r = await fetch(SIGNUP_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rec) });
+    if (r.ok) return true;
+  } catch (e) { /* fall through */ }
+  const db = await cap('db'), user = await cap('user');
+  const id = user ? await user.id() : null;
+  if (!db || !id) return false;
+  try { await db.doc('signups/' + id).set(rec); return true; } catch (e) { return false; }
+}
+let busy = false;
+$('send').addEventListener('click', async () => {
+  if (!profile || busy) return;
+  const email = $('em').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg($('em-msg'), 'Enter a valid email address.', 'err'); $('em').focus(); return; }
+  busy = true; $('send').disabled = true; msg($('em-msg'), 'Saving…', 'wait');
+  const tier = tierOf(profile.followers);
+  const ok = await save({ handle: profile.handle, followers: profile.followers, source: profile.source, tier, email, at: new Date().toISOString() });
+  busy = false; $('send').disabled = false;
+  if (!ok) return msg($('em-msg'), 'We couldn’t save this right now. Please try again in a moment.', 'err');
+  $('r-form').hidden = true; $('r-done').hidden = false;
+  $('r-done').textContent = tier === 'waitlist'
+    ? 'You’re on the waitlist, @' + profile.handle + '. We’ll write to ' + email + ' when you qualify.'
+    : 'Application received for @' + profile.handle + '. Next steps are on their way to ' + email + '.';
+});
+
+// ---------- Owner-only list (when viewed on claude.ai) ----------
+(async () => {
+  const user = await cap('user');
+  let owner = false; try { owner = !!(user && await user.isOwner()); } catch (e) {}
+  if (!owner) return;
+  $('admin').hidden = false;
+  $('admin').addEventListener('click', async () => {
+    const box = $('list'); if (!box.hidden) { box.hidden = true; return; }
+    box.hidden = false; box.textContent = 'Loading…';
+    try {
+      const db = await cap('db');
+      const snap = await db.collection('signups').orderBy('at', 'desc').limit(500).get();
+      box.textContent = snap.empty ? 'No sign-ups yet.' : '';
+      if (snap.empty) return;
+      const t = document.createElement('table'); const hr = t.insertRow();
+      ['Handle', 'Followers', 'Source', 'Tier', 'Email', 'When'].forEach((h) => { const th = document.createElement('th'); th.textContent = h; hr.appendChild(th); });
+      snap.docs.forEach((d) => { const v = d.data() || {}; const r = t.insertRow(); ['@' + (v.handle || ''), fmt(Number(v.followers || 0)), v.source || '', (TIER[v.tier] || {}).label || '', v.email || '', String(v.at || '').slice(0, 10)].forEach((x) => { r.insertCell().textContent = x; }); });
+      box.appendChild(t);
+    } catch (e) { box.textContent = 'Couldn’t load sign-ups.'; }
+  });
+})();
+}
+</script>
+</body>
+</html>
