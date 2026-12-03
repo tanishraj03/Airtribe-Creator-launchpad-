@@ -172,6 +172,8 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .pin{position:sticky;top:0;height:100vh;height:100dvh;min-height:0;overflow:hidden;isolation:isolate;
   background:radial-gradient(ellipse 80% 70% at 50% 40%,#7A3BBA 0%,#55228F 45%,#2C1060 100%)}
 .story{--pw:clamp(220px,min(28vw,58vh),720px)}
+.snapm{position:absolute;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden}
+@media(max-width:700px){html{scroll-snap-type:y proximity}.story{height:420svh;overflow-anchor:none}.snapm{scroll-snap-align:start;scroll-snap-stop:always}}
 .story .pod{position:absolute;top:52%;width:var(--pw);translate:-50% -50%;z-index:-1;transition:top .9s cubic-bezier(.6,0,.2,1),width .9s,left 1.2s cubic-bezier(.6,0,.2,1),transform 1.2s cubic-bezier(.6,0,.2,1),opacity .6s}
 .story .pod svg{width:100%;height:auto;overflow:visible;animation:hov 8s ease-in-out infinite}
 .beats{position:absolute;inset:0;pointer-events:none}
@@ -193,6 +195,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 @media(max-width:600px){.story .pod{top:29%;width:clamp(180px,50vw,250px)!important}.beat.l,.beat.r{top:47%}.prog{bottom:16px}.beat h2{font-size:31px;margin-bottom:12px}.beat p{font-size:16px}.beat .big{font-size:52px}.beat .src{margin-top:8px;font-size:12px}}
 </style>
 <section class="story" id="story" aria-label="Why Creator Launchpad">
+<i class="snapm" aria-hidden="true"></i><i class="snapm" aria-hidden="true"></i><i class="snapm" aria-hidden="true"></i><i class="snapm" aria-hidden="true"></i>
 <div class="pin">
 <svg class="scene" id="story-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 <div class="pod" id="story-pod" aria-hidden="true" style="left:calc(52% + var(--pw) / 2)"><svg viewBox="0 0 340 360"><use href="#pod"/></svg></div>
@@ -880,12 +883,25 @@ function pairUp(k) {
   if (side === 'R') { b.style.left = x0 + 'px'; b.style.right = 'auto'; sPod.style.left = (x0 + w + gap + pw / 2) + 'px'; }
   else { sPod.style.left = 'calc(48% - var(--pw) / 2)'; }   // the 8–10% statement keeps its original split layout
 }
-addEventListener('resize', () => pairUp(beatNow));
+// Phones: the browser bar shows and hides while scrolling, which changes innerHeight.
+// Use a steady viewport height there, and only re-lay out when the width really changes.
+const phoneQ = matchMedia('(max-width:700px)');
+let steadyVH = document.documentElement.clientHeight, lastW = innerWidth;
+const viewH = () => (phoneQ.matches ? steadyVH : innerHeight);
+function placeSnaps() {
+  const total = story.offsetHeight - viewH();
+  document.querySelectorAll('.snapm').forEach((m, i) => { m.style.top = Math.round(total * (i + 0.5) / beats.length) + 'px'; });
+}
+addEventListener('resize', () => {
+  if (phoneQ.matches && innerWidth === lastW) return;
+  lastW = innerWidth; steadyVH = document.documentElement.clientHeight;
+  pairUp(beatNow); placeSnaps(); onStory();
+});
 document.fonts && document.fonts.ready.then(() => pairUp(beatNow));
 
 function onStory() {
   const r = story.getBoundingClientRect();
-  const total = r.height - innerHeight;
+  const total = r.height - viewH();
   const p = Math.min(1, Math.max(0, -r.top / total));
   const k = Math.min(beats.length - 1, Math.floor(p * beats.length));
   segs.forEach((b, i) => { b.style.width = Math.min(100, Math.max(0, (p * beats.length - i) * 100)) + '%'; });
@@ -897,7 +913,7 @@ function onStory() {
     sPod.style.transform = `rotate(${k % 2 ? 8 : -6}deg)`;
   }
 }
-addEventListener('scroll', onStory, { passive: true }); onStory(); pairUp(beatNow);
+addEventListener('scroll', onStory, { passive: true }); placeSnaps(); onStory(); pairUp(beatNow);
 
 // ---------- Cockpit ----------
 let stage = 0;
