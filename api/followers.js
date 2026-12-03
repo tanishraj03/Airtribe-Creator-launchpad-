@@ -62,8 +62,18 @@ async function fromWebJson(handle) {
     let u = j && j.data && j.data.user;
     let n = u && u.edge_followed_by && u.edge_followed_by.count;
     if (!u && j && Array.isArray(j.users)) {
-      const hit = j.users.find((x) => (x.username || '').toLowerCase() === handle);
+      const list = j.users.map((x) => x.user || x);
+      const hit = list.find((x) => (x.username || '').toLowerCase() === handle);
+      if (DEBUG) note('search_shape', 'info', { count: list.length, keys: hit ? Object.keys(hit).slice(0, 25) : null });
       if (hit && Number.isFinite(hit.follower_count)) { u = { username: hit.username, full_name: hit.full_name, profile_pic_url: hit.profile_pic_url }; n = hit.follower_count; }
+      else if (hit && (hit.pk || hit.pk_id || hit.id)) {
+        // The search result has the account id but not the count: ask for the account's info by id.
+        const ri = await get(`https://i.instagram.com/api/v1/users/${hit.pk || hit.pk_id || hit.id}/info/`, { Accept: 'application/json', ...h }).catch(() => null);
+        const ji = ri && ri.ok ? await ri.json().catch(() => null) : null;
+        const iu = ji && ji.user;
+        note('user_info', ri ? ri.status : 'error', { parsed: !!(iu && Number.isFinite(iu.follower_count)) });
+        if (iu && Number.isFinite(iu.follower_count)) { u = { username: iu.username, full_name: iu.full_name, profile_pic_url: (iu.hd_profile_pic_url_info && iu.hd_profile_pic_url_info.url) || iu.profile_pic_url }; n = iu.follower_count; }
+      }
     }
     note('json_' + name, r.status, { parsed: Number.isFinite(n) });
     if (Number.isFinite(n)) {
