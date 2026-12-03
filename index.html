@@ -136,17 +136,18 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .hero{position:relative;height:100svh;min-height:660px;overflow:hidden;isolation:isolate;
   background:radial-gradient(ellipse 70% 60% at 55% 38%,#8B47C9 0%,#6A2FA6 30%,#43197A 62%,#240E4C 100%)}
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero .pod{position:relative;width:clamp(130px,min(24vw,30vh),330px);margin-bottom:-10px;will-change:transform;pointer-events:none}
+.hero .pod{position:relative;width:clamp(130px,min(24vw,30vh),440px);margin-bottom:-10px;will-change:transform;pointer-events:none}
 .hero .pod svg{width:100%;height:auto;overflow:visible;animation:hov 7s ease-in-out infinite}
 @keyframes hov{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(2deg)}}
 .hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px max(4vw,18px) 40px;gap:clamp(18px,3.4vh,34px);pointer-events:none}
 .hero-copy>*{pointer-events:auto}
-.hero h1{font-size:clamp(34px,min(5.9vw,9.5vh),96px);max-width:none;color:#fff;text-shadow:0 3px 0 rgba(18,6,42,.25),0 4px 34px rgba(30,8,60,.6)}
+.hero-copy::before{content:"";position:absolute;left:50%;top:56%;width:min(1500px,96vw);height:min(560px,56vh);translate:-50% -50%;z-index:-1;background:radial-gradient(closest-side,rgba(28,8,60,.5),rgba(28,8,60,.2) 60%,transparent);pointer-events:none}
+.hero h1{font-size:clamp(32px,min(5.4vw,9.5vh),132px);max-width:none;color:#fff;text-shadow:0 3px 0 rgba(18,6,42,.25),0 4px 34px rgba(30,8,60,.6)}
 .hero h1 .w{display:inline-block;opacity:0;transform:translateY(28px);filter:blur(8px);animation:wIn .9s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes wIn{to{opacity:1;transform:none;filter:none}}
 .hero .meta{font-size:14px;color:#EADFFF;opacity:0;animation:wIn .8s 1.2s forwards}
 .hero .go{opacity:0;animation:wIn .8s 1s forwards}
-@media(max-width:700px){.hero h1 br{display:none}}
+@media(max-width:900px){.hero h1 br{display:none}}
 </style>
 <section class="hero" aria-labelledby="h-hero">
 <svg class="scene" id="hero-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -163,16 +164,16 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .story{position:relative;height:300vh;background:#3A1770}
 .pin{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;isolation:isolate;
   background:radial-gradient(ellipse 80% 70% at 50% 40%,#7A3BBA 0%,#55228F 45%,#2C1060 100%)}
-.story .pod{position:absolute;top:52%;width:clamp(220px,min(28vw,58vh),460px);translate:-50% -50%;z-index:-1;transition:left 1.2s cubic-bezier(.6,0,.2,1),transform 1.2s cubic-bezier(.6,0,.2,1),opacity .6s}
+.story .pod{position:absolute;top:52%;width:clamp(220px,min(28vw,58vh),720px);translate:-50% -50%;z-index:-1;transition:left 1.2s cubic-bezier(.6,0,.2,1),transform 1.2s cubic-bezier(.6,0,.2,1),opacity .6s}
 .story .pod svg{width:100%;height:auto;overflow:visible;animation:hov 8s ease-in-out infinite}
 .beats{position:absolute;inset:0;pointer-events:none}
-.beat{position:absolute;top:50%;width:min(560px,40vw);text-shadow:0 2px 18px rgba(30,8,60,.55);translate:0 -50%;text-align:center;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s}
+.beat{position:absolute;top:50%;width:min(780px,40vw);text-shadow:0 2px 18px rgba(30,8,60,.55);translate:0 -50%;text-align:center;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s}
 .beat.on{opacity:1;transform:none;filter:none;pointer-events:auto}
-.beat.l{left:max(6vw,18px);text-align:left}.beat.r{right:max(6vw,18px);text-align:left}.beat::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,rgba(24,7,52,.5),rgba(24,7,52,.25) 60%,transparent);pointer-events:none}.beat.c{width:min(640px,86vw)}.beat.c{left:50%;top:52%;translate:-50% -50%}.beat .mini{width:clamp(110px,19vh,180px);height:auto;overflow:visible;margin:0 auto 18px;animation:hov 7s ease-in-out infinite}
-.beat h2{font-size:clamp(34px,min(4.6vw,8vh),72px);font-weight:600;letter-spacing:-.035em;line-height:1;margin-bottom:20px}
-.beat p{font-size:clamp(18px,1.7vw,24px);color:#F0E8FF;line-height:1.45;max-width:30ch}.beat.c p{margin-inline:auto}
+.beat.l{left:max(6vw,18px);text-align:left}.beat.r{right:max(6vw,18px);text-align:left}.beat::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,rgba(24,7,52,.5),rgba(24,7,52,.25) 60%,transparent);pointer-events:none}.beat.c{width:min(1000px,86vw)}.beat.c{left:50%;top:52%;translate:-50% -50%}.beat .mini{width:clamp(110px,19vh,260px);height:auto;overflow:visible;margin:0 auto 18px;animation:hov 7s ease-in-out infinite}
+.beat h2{font-size:clamp(34px,min(4.6vw,8vh),112px);font-weight:600;letter-spacing:-.035em;line-height:1;margin-bottom:20px}
+.beat p{font-size:clamp(18px,min(1.7vw,2.6vh),34px);color:#F0E8FF;line-height:1.45;max-width:30ch}.beat.c p{margin-inline:auto}
 .beat .src{margin-top:16px;color:#D8C8F6}
-.beat .big{font-size:clamp(56px,min(7.5vw,13vh),112px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--lime);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;margin-bottom:6px}
+.beat .big{font-size:clamp(56px,min(7.5vw,13vh),170px);font-weight:500;letter-spacing:-.05em;line-height:1;color:var(--lime);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;margin-bottom:6px}
 .prog{position:absolute;left:50%;bottom:26px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(640px,80vw)}
 .segs{display:flex;gap:8px;width:100%}
 .segs i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
@@ -181,7 +182,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .skip:hover{opacity:1;text-decoration:underline}
 @media(max-width:1000px){.beat.l,.beat.r{left:50%;right:auto;translate:-50% 0;top:53%;text-align:center;width:min(600px,88vw)}.beat.c{top:50%}.beat p{margin-inline:auto}.story .pod{top:33%;left:50%!important;width:clamp(210px,36vw,320px)}.beat .big{font-size:clamp(56px,10vw,96px)}}
 @media(max-height:560px){.story .pod{display:none}.beat.l,.beat.r,.beat.c{left:50%!important;right:auto!important;top:50%!important;translate:-50% -50%!important;width:min(640px,88vw)!important;text-align:center}.beat p{margin-inline:auto}.beat .mini{display:none}.beat h2{font-size:clamp(28px,8vh,44px)!important}.beat .big{font-size:clamp(44px,13vh,72px)!important}.prog{bottom:12px}.hero .pod{display:none}}
-@media(max-width:600px){.story .pod{top:32%}.beat.l,.beat.r{top:52%}.win-copy{padding:24px 58px!important}.win.c{width:calc(100% - 64px)!important}.win .arr.side{width:42px;height:42px}#prev{left:8px}#next{right:8px}.beat h2{font-size:34px;margin-bottom:14px}.beat p{font-size:17px}.beat .big{font-size:56px}.beat .src{margin-top:10px}}
+@media(max-width:600px){.story .pod{top:32%}.beat.l,.beat.r{top:52%}.win-copy{padding:24px 22px 64px!important}.win.c{width:calc(100% - 64px)!important}.win .arr.side{width:42px!important;height:42px!important;top:auto!important;bottom:14px;translate:none!important}#prev{left:14px!important}#next{right:14px!important}.beat h2{font-size:34px;margin-bottom:14px}.beat p{font-size:17px}.beat .big{font-size:56px}.beat .src{margin-top:10px}}
 </style>
 <section class="story" id="story" aria-label="Why Creator Launchpad">
 <div class="pin">
@@ -191,7 +192,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 <div class="beat l on" data-pod="74"><h2>Your audience is already here.</h2><p>They follow you for answers. Right now those answers live in your comments and DMs.</p></div>
 <div class="beat r" data-pod="26"><p class="big">8–10%</p><h2>Most creators rent their audience out.</h2><p>Only 8–10% of India’s 2–2.5 million active creators earn meaningfully, and about 90% of that money comes from brand deals.</p><p class="src">BCG, From Content to Commerce, 2025</p></div>
 <div class="beat l" data-pod="74"><h2>A product lets you own it.</h2><p>The question your followers ask every week can become an AI tool they use, and pay for. You don’t need to code to build it.</p></div>
-<div class="beat c" data-pod="50"><svg class="mini" viewBox="0 0 340 360" aria-hidden="true"><use href="#pod"/></svg><h2 style="font-size:clamp(40px,min(5vw,9vh),76px)">Creator Launchpad</h2><p>12 weeks with Airtribe. Build your AI product, then launch it to the audience you already have.</p><p class="src" style="margin-top:18px">Cohort 1 · starts 1 March 2027 · 50 seats</p></div>
+<div class="beat c" data-pod="50"><svg class="mini" viewBox="0 0 340 360" aria-hidden="true"><use href="#pod"/></svg><h2 style="font-size:clamp(40px,min(5vw,9vh),120px)">Creator Launchpad</h2><p>12 weeks with Airtribe. Build your AI product, then launch it to the audience you already have.</p><p class="src" style="margin-top:18px">Cohort 1 · starts 1 March 2027 · 50 seats</p></div>
 </div>
 <div class="prog"><div class="segs" id="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><a class="skip" href="#how">Skip</a></div>
 </div>
@@ -206,24 +207,24 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
   repeating-linear-gradient(90deg,transparent 0 119px,rgba(18,6,42,.07) 119px 121px)}
 .ck-label{display:flex;justify-content:center;margin-bottom:40px}
 .ck-label span{background:var(--deep);color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-.windows{position:relative;height:clamp(320px,min(calc(100svh - 230px),46vw),580px)}
+.windows{position:relative;height:clamp(320px,min(calc(100svh - 230px),46vw),820px)}
 .win{position:absolute;top:0;height:100%;border-radius:clamp(36px,4vw,64px);overflow:hidden;border:3px solid var(--ink);
   box-shadow:0 0 0 14px #E6CCFF,0 0 0 17px var(--ink),0 0 0 30px #CCA6F2,0 0 0 32px rgba(18,6,42,.35),inset 0 0 0 2px rgba(255,255,255,.25)}
 .win svg{position:absolute;inset:0;width:100%;height:100%}
 .win .layer{position:absolute;inset:0;transition:opacity .8s}
-.win.c{left:50%;width:min(64vw,880px);translate:-50% 0;z-index:2}
-.win.l{right:calc(50% + min(32vw,440px) + 64px);width:34vw}
-.win.r{left:calc(50% + min(32vw,440px) + 64px);width:34vw}
+.win.c{left:50%;width:min(64vw,1280px);translate:-50% 0;z-index:2}
+.win.l{right:calc(50% + min(32vw,640px) + 64px);width:34vw}
+.win.r{left:calc(50% + min(32vw,640px) + 64px);width:34vw}
 .win.l,.win.r{filter:saturate(.9) brightness(.92)}
 .win-copy::before{content:"";position:absolute;left:50%;top:50%;width:min(760px,96%);height:min(420px,90%);translate:-50% -50%;z-index:-1;background:radial-gradient(closest-side,rgba(18,6,42,.42),rgba(18,6,42,.18) 60%,transparent);pointer-events:none}
 .win-copy{position:absolute;inset:0;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:32px 84px;color:#fff;z-index:3}
 .win-copy .wk{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
-.win-copy h2{font-size:clamp(44px,min(6.4vw,12vh),100px);letter-spacing:-.045em;text-shadow:0 3px 0 rgba(18,6,42,.3),0 6px 40px rgba(18,6,42,.55);margin-top:4px}
+.win-copy h2{font-size:clamp(44px,min(6.4vw,12vh),140px);letter-spacing:-.045em;text-shadow:0 3px 0 rgba(18,6,42,.3),0 6px 40px rgba(18,6,42,.55);margin-top:4px}
 .win-copy .wk,.win-copy .sub{text-shadow:0 1px 2px rgba(18,6,42,.7),0 2px 14px rgba(18,6,42,.75)}
 .win .arr.side{position:absolute;top:50%;translate:0 -50%;z-index:5;background:rgba(22,9,35,.82);border:1.5px solid rgba(255,255,255,.2);width:52px;height:52px;border-radius:14px}
 .win .arr.side:hover{background:#160923}
 #prev{left:18px}#next{right:18px}
-.win-copy .sub{font-size:clamp(15px,1.3vw,18px);max-width:48ch;margin:6px auto 0;opacity:.95}
+.win-copy .sub{font-size:clamp(15px,min(1.3vw,2.2vh),24px);max-width:48ch;margin:6px auto 0;opacity:.95}
 .win-copy .go{background:var(--deep);padding:0 22px;min-height:46px;border-radius:12px;font-size:15px}
 .detail{width:min(500px,100%);background:rgba(22,9,35,.86);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 22px;text-align:left;display:none}
 .detail.on{display:block;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
@@ -565,16 +566,16 @@ function heroScene() {
   mid += flo('', prism(645, 255, 14, 42, 8, 12, LILAC));
   mid += flo('b', prism(400, 240, 20, 14, 8, -10, LILAC));
   mid += flo('c', prism(1090, 165, 26, 18, 12, 22, LIME));
-  mid += flo('d', prism(1300, 560, 58, 14, 10, -14, LILAC));
-  mid += flo('', prism(385, 515, 38, 26, 14, 18, LILAC));
-  mid += flo('b', rock(1270, 640, 22, R, 'dark'));
-  mid += flo('c', rock(915, 690, 26, R, 'purple'));
+  mid += flo('d', prism(1420, 640, 58, 14, 10, -14, LILAC));
+  mid += flo('', prism(230, 600, 38, 26, 14, 18, LILAC));
+  mid += flo('b', rock(1460, 760, 22, R, 'dark'));
+  mid += flo('c', rock(860, 820, 26, R, 'purple'));
   let near = '';
   near += flo('c', rock(880, 95, 92, R, 'dark'));
   near += flo('b', rock(1540, 110, 80, R, 'dark'));
   near += flo('', rock(1500, 220, 46, R, 'dark'));
-  near += flo('d', rock(1110, 640, 76, R, 'dark'));
-  near += flo('b', rock(1240, 612, 40, R, 'dark'));
+  near += flo('d', rock(1290, 860, 76, R, 'dark'));
+  near += flo('b', rock(1420, 830, 40, R, 'dark'));
   near += flo('', rock(30, 330, 70, R, 'purple'));
   near += flo('c', rock(40, 445, 30, R, 'purple'));
   near += flo('b', rock(1520, 900, 90, R, 'purple'));
@@ -685,7 +686,7 @@ $('builds').innerHTML = BUILDS.map(([q, b, bg, c], i) => `<div class="bd reveal"
 document.querySelectorAll('[data-words]').forEach((el) => {
   el.setAttribute('aria-label', el.textContent);
   let i = 0;
-  el.innerHTML = el.innerHTML.split('<br>').map((line) => line.trim().split(' ').map((w) => `<span class="w" aria-hidden="true" style="animation-delay:${0.15 + (i++) * 0.06}s">${w}</span>`).join(' ')).join('<br>');
+  el.innerHTML = el.innerHTML.split('<br>').map((line) => line.trim().split(' ').map((w) => `<span class="w" aria-hidden="true" style="animation-delay:${0.15 + (i++) * 0.06}s">${w}</span>`).join(' ')).join(' <br>');
 });
 
 // ================= Motion =================
@@ -839,7 +840,7 @@ async function lookup(handle) {
   $('fail').hidden = true; $('manual').hidden = true;
   $('ig-msg').className = 'msg wait'; $('ig-msg').innerHTML = '<span class="spin"></span>';
   $('ig-msg').append('Reading @' + handle + ' on Instagram…');
-  idle('Scanning', 'Reading @' + handle + '’s followers…', true);
+  idle('Scanning', 'Reading @' + handle + '’s followers. This can take up to 20 seconds.', true);
   let data = null, status = 0;
   for (let attempt = 0; attempt < 1 && !data; attempt++) {
     try {

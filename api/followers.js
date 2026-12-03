@@ -4,7 +4,8 @@
 // Instagram now shows a login wall to every request from a server, so a public read alone returns nothing.
 // Set ONE of these in Vercel → Settings → Environment Variables:
 //   IG_USER_ID + IG_ACCESS_TOKEN   Instagram Graph API (official). Reads creator and business accounts.
-//   IG_SESSIONID                    The sessionid cookie of a logged-in Instagram account (unofficial; use a spare account).
+//   APIFY_TOKEN                     Apify API token (apify.com, free monthly credit). Reads any public profile.
+//   IG_SESSIONID                    A logged-in sessionid cookie. Instagram usually rejects it from cloud servers.
 // Optional: FETCH_VIA, a proxy URL template containing {url}, for the unofficial requests.
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
@@ -124,7 +125,22 @@ async function fromHtml(handle) {
   return null;
 }
 
-// 3. Graph API (creator and business accounts)
+// 3. Apify's Instagram Profile Scraper (paid service with a free monthly credit; uses its own residential network)
+async function fromApify(handle) {
+  const token = process.env.APIFY_TOKEN;
+  if (!token) { note('apify', 'not_configured'); return null; }
+  const r = await fetch(`https://api.apify.com/v2/acts/apify~instagram-profile-scraper/run-sync-get-dataset-items?token=${encodeURIComponent(token)}&timeout=25`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ usernames: [handle] }), signal: AbortSignal.timeout(28000),
+  }).catch((e) => ({ status: 'error:' + e.name }));
+  if (!r.ok) { note('apify', r.status, DEBUG && r.text ? { body: (await r.text().catch(() => '')).slice(0, 200) } : {}); return null; }
+  const items = await r.json().catch(() => null);
+  const it = Array.isArray(items) && items.find((x) => x && Number.isFinite(x.followersCount));
+  note('apify', r.status, { parsed: !!it });
+  if (!it) return null;
+  return { handle: (it.username || handle).toLowerCase(), name: it.fullName || '', followers: it.followersCount, avatar: it.profilePicUrlHD || it.profilePicUrl || '', via: 'apify' };
+}
+
+// 4. Graph API (creator and business accounts)
 async function fromGraph(handle) {
   const { IG_USER_ID, IG_ACCESS_TOKEN, GRAPH_VERSION = 'v23.0' } = process.env;
   if (!IG_USER_ID || !IG_ACCESS_TOKEN) { note('graph', 'not_configured'); return null; }
@@ -146,7 +162,7 @@ export default async function handler(req, res) {
   const debug = req.query && req.query.debug === '1';
   DEBUG = debug;
 
-  for (const step of [fromGraph, fromWebJson, fromHtml]) {
+  for (const step of [fromGraph, fromApify, fromWebJson, fromHtml]) {
     let out = null;
     try { out = await step(handle); } catch (e) { note(step.name, 'threw:' + e.message); }
     if (out && Number.isFinite(out.followers)) {

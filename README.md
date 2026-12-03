@@ -26,7 +26,9 @@ Instagram shows a login wall to every request coming from a server, so the site 
 3. In Graph API Explorer, pick your app, add `instagram_basic` and `pages_show_list`, generate a token, then exchange it for a long-lived one (Access Token Debugger → Extend).
 4. Call `me/accounts?fields=instagram_business_account` in the Explorer. That ID is `IG_USER_ID`.
 
-**Option B: a logged-in session (unofficial).** Set `IG_SESSIONID` to the `sessionid` cookie of a logged-in Instagram account (Chrome → DevTools → Application → Cookies → instagram.com). This also reads personal accounts. It breaks Instagram's terms and the account can get flagged, so use a spare account, not your own.
+**Option B: Apify (quickest, no Meta setup).** Sign up at apify.com (free plan includes monthly credit), copy your API token from Settings → API & Integrations, and set it as `APIFY_TOKEN`. It reads any public profile through Apify's Instagram Profile Scraper; each lookup takes 5–15 seconds and uses a fraction of a cent of credit. Results are cached for 6 hours.
+
+**Option C: a logged-in session (unofficial, usually blocked).** Set `IG_SESSIONID` to the `sessionid` cookie of a logged-in Instagram account (Chrome → DevTools → Application → Cookies → instagram.com). This also reads personal accounts. It breaks Instagram's terms and the account can get flagged, so use a spare account, not your own.
 
 Test after deploying: `https://<your-site>/api/followers?handle=natgeo&debug=1` shows what each step got.
 
