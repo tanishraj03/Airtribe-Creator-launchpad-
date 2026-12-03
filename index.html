@@ -353,7 +353,6 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 <div class="marquee reveal" tabindex="0" aria-label="Creators who built products, scrolling">
 <div class="mtrack" id="mtrack"></div>
 </div>
-<div class="wrap"><p class="proof-src">Sources: Entrepreneur India (Aug 2026), CB Insights; Storyboard18 and Analytics India Magazine (Aug 2025); App Store listing for Level SuperMind; Google Play via AppBrain. Illustrations are ours; product names belong to their owners.</p></div>
 </section>
 
 <!-- ============ WHO + BUILD ============ -->
@@ -755,6 +754,7 @@ const PROOF = [
     why: '<strong>Why:</strong> viewers wanted the step-by-step version of what she explains on YouTube.',
     stat: '100K+', statl: 'installs on Google Play' },
 ];
+// Photos and logos: drop creators/<img>.jpg and creators/<img>-logo.png into the repo. Until then the initials and illustration show.
 const pcard = (c, hidden) => `<article class="pc"${hidden ? ' aria-hidden="true"' : ''}>
   <div class="pc-top"><div class="mono" style="background:${c.bg}"><img src="creators/${c.img}.jpg" alt="" onerror="this.remove()">${c.ini}</div><div class="pc-who"><b>${c.name}</b><span>${c.who}</span></div><span class="chip2" style="background:${c.cbg}">${c.cat}</span></div>
   <div class="prod"><span class="logo"><img src="creators/${c.img}-logo.png" alt="" onerror="this.remove()"><svg viewBox="0 0 40 40" aria-hidden="true">${prism(6, 14, 18, 18, 10, 0, c.icon)}</svg></span><div><b>${c.prod}</b><small>${c.sub}</small></div></div>
