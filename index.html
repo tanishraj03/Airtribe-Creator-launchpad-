@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creator Launchpad · Airtribe</title>
 <meta name="description" content="A 12-week Airtribe cohort for creators with 30K+ followers: build an AI product for the audience you already have, then launch it to them.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%2217.1%22%20y1%3D%222.6%22%20x2%3D%2227.1%22%20y2%3D%2223.8%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23585DFF%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23AE8BFF%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2312062A%22/%3E%3Cg%20transform%3D%22translate%289%2020%29%20scale%281.14%29%22%3E%3Cpath%20d%3D%22M31.27%2023.45c-.04.03-.15.08-.19.09-.24.1-.5.15-.76.15h-6.62L11.8%200h7.7l11.78%2023.44Z%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M0%2023.69l7.7%200L19.79%200l-7.7.01Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M30.21.49c.67%200%201.3.32%201.7.85l6.31%208.45c.91%201.22.91%202.89%200%204.1l-6.31%208.46c-.4.53-1.03.85-1.7.85H.8l4.57-8.89c.79-1.54.79-3.38%200-4.92L.8.49Z%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
 <style>
@@ -136,7 +137,8 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .hero{position:relative;height:100svh;min-height:660px;overflow:hidden;isolation:isolate;
   background:radial-gradient(ellipse 70% 60% at 55% 38%,#8B47C9 0%,#6A2FA6 30%,#43197A 62%,#240E4C 100%)}
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero .pod{position:absolute;left:62%;top:90px;width:clamp(120px,24vw,400px);translate:-50% 0;will-change:transform;pointer-events:none;z-index:0}
+.hero .pod{position:absolute;left:62%;top:90px;width:clamp(120px,24vw,400px);translate:-50% 0;will-change:transform;z-index:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.hero .pod.drag{cursor:grabbing}.hero .pod.drag svg{animation-play-state:paused;filter:drop-shadow(0 18px 30px rgba(10,3,25,.45))}
 .hero .pod svg{width:100%;height:auto;overflow:visible;animation:hov 7s ease-in-out infinite}
 @keyframes hov{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(2deg)}}
 .hero-copy{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(110px,20vh,240px) max(4vw,18px) 40px;gap:clamp(18px,3.4vh,34px);pointer-events:none}
@@ -697,6 +699,26 @@ let mx = 0, my = 0, tx = 0, ty = 0;
 addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 const scenes = [...document.querySelectorAll('svg.scene')];
 const heroPod = $('hero-pod');
+// Drag the pod around the hero; it stays where it's dropped.
+const drag = { x: 0, y: 0, on: false, sx: 0, sy: 0, ox: 0, oy: 0 };
+heroPod.addEventListener('pointerdown', (e) => {
+  drag.on = true; drag.sx = e.clientX; drag.sy = e.clientY; drag.ox = drag.x; drag.oy = drag.y;
+  heroPod.setPointerCapture(e.pointerId); heroPod.classList.add('drag'); e.preventDefault();
+});
+heroPod.addEventListener('pointermove', (e) => {
+  if (!drag.on) return;
+  const r = heroPod.parentElement.getBoundingClientRect(), b = heroPod.getBoundingClientRect();
+  let nx = drag.ox + e.clientX - drag.sx, ny = drag.oy + e.clientY - drag.sy;
+  // keep it inside the hero
+  const left0 = b.left - (drag.x), top0 = b.top - (drag.y);
+  nx = Math.min(Math.max(nx, r.left - left0 - b.width * 0.3), r.right - left0 - b.width * 0.7);
+  ny = Math.min(Math.max(ny, r.top - top0), r.bottom - top0 - b.height * 0.6);
+  drag.x = nx; drag.y = ny;
+  if (REDUCED) heroPod.style.transform = `translate(${f(nx)}px, ${f(ny)}px)`;
+});
+const endDrag = () => { drag.on = false; heroPod.classList.remove('drag'); };
+heroPod.addEventListener('pointerup', endDrag); heroPod.addEventListener('pointercancel', endDrag);
+heroPod.addEventListener('dragstart', (e) => e.preventDefault());
 function fitHeroPod() {
   const h1 = $('h-hero').getBoundingClientRect(), hero = heroPod.parentElement.getBoundingClientRect();
   const top = 84, room = h1.top - hero.top - top - 14;          // space between the header and the headline
@@ -719,7 +741,7 @@ function frame() {
     });
   }
   const hs = Math.min(scrollY, vh);
-  heroPod.style.transform = `translate(${f(-tx * 18)}px, ${f(-Math.abs(ty) * 10 - hs * 0.25)}px)`;
+  heroPod.style.transform = `translate(${f(-tx * 18 + drag.x)}px, ${f(-Math.abs(ty) * 10 - hs * 0.25 + drag.y)}px)`;
   requestAnimationFrame(frame);
 }
 if (!REDUCED) requestAnimationFrame(frame);
