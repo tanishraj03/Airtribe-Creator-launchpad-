@@ -138,6 +138,11 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
   background:radial-gradient(ellipse 70% 60% at 55% 38%,#8B47C9 0%,#6A2FA6 30%,#43197A 62%,#240E4C 100%)}
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .hero .pod{position:absolute;left:62%;top:90px;width:clamp(120px,24vw,400px);translate:-50% 0;will-change:transform;z-index:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.hero .pod .flame{position:absolute;left:50%;top:84%;width:34%;aspect-ratio:1/2.1;translate:-50% 0;transform-origin:50% 0;rotate:var(--tilt,0deg);opacity:0;transition:opacity .35s;pointer-events:none;z-index:-1}
+.hero .pod .flame i{position:absolute;inset:0;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;background:radial-gradient(ellipse 50% 60% at 50% 20%,rgba(236,226,255,.9),rgba(174,139,255,.75) 35%,rgba(120,70,230,.45) 60%,transparent 75%);filter:blur(4px);animation:flk .18s ease-in-out infinite alternate;transform-origin:50% 0}
+.hero .pod .flame i+i{inset:8% 22% 25%;background:radial-gradient(ellipse 50% 60% at 50% 15%,#fff,rgba(201,198,255,.8) 40%,transparent 72%);filter:blur(2px);animation-duration:.13s}
+@keyframes flk{from{transform:scaleY(.82) scaleX(1.05)}to{transform:scaleY(1.12) scaleX(.94)}}
+.hero .pod.drag .flame{opacity:.9}
 .hero .pod.drag{cursor:grabbing}.hero .pod.drag svg{animation-play-state:paused;filter:drop-shadow(0 18px 30px rgba(10,3,25,.45))}
 .hero .pod svg{width:100%;height:auto;overflow:visible;animation:hov 7s ease-in-out infinite}
 @keyframes hov{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(2deg)}}
@@ -153,7 +158,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 </style>
 <section class="hero" aria-labelledby="h-hero">
 <svg class="scene" id="hero-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-<div class="pod" id="hero-pod" aria-hidden="true"><svg viewBox="0 0 340 360"><use href="#pod"/></svg></div>
+<div class="pod" id="hero-pod" aria-hidden="true"><span class="flame"><i></i><i></i></span><svg viewBox="0 0 340 360"><use href="#pod"/></svg></div>
 <div class="hero-copy">
 <h1 id="h-hero" data-words>Know Your Audience. Build With AI.<br>Launch What They’ll Use.</h1>
 <a class="go" href="#story">Begin Your Launch<span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -713,10 +718,11 @@ heroPod.addEventListener('pointermove', (e) => {
   const left0 = b.left - (drag.x), top0 = b.top - (drag.y);
   nx = Math.min(Math.max(nx, r.left - left0 - b.width * 0.3), r.right - left0 - b.width * 0.7);
   ny = Math.min(Math.max(ny, r.top - top0), r.bottom - top0 - b.height * 0.6);
-  drag.x = nx; drag.y = ny;
+  const vx = nx - drag.x; drag.x = nx; drag.y = ny;
+  heroPod.style.setProperty('--tilt', Math.max(-28, Math.min(28, -vx * 2.2)) + 'deg');
   if (REDUCED) heroPod.style.transform = `translate(${f(nx)}px, ${f(ny)}px)`;
 });
-const endDrag = () => { drag.on = false; heroPod.classList.remove('drag'); };
+const endDrag = () => { drag.on = false; heroPod.classList.remove('drag'); heroPod.style.setProperty('--tilt', '0deg'); };
 heroPod.addEventListener('pointerup', endDrag); heroPod.addEventListener('pointercancel', endDrag);
 heroPod.addEventListener('dragstart', (e) => e.preventDefault());
 function fitHeroPod() {
