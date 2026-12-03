@@ -12,24 +12,25 @@ A one-page site (`index.html`) plus two Vercel serverless functions:
 
 ## Follower auto-detect
 
-`api/followers.js` reads the follower count from the profile link with no setup. It tries, in order:
+Instagram shows a login wall to every request coming from a server, so the site can only read follower counts once it has a way in. Set **one** of these in Vercel → Settings → Environment Variables, then redeploy.
 
-1. Instagram's web profile JSON (the request instagram.com itself makes), which gives the exact count, name and photo.
-2. The public profile page: the `og:description` tag ("12.4K Followers, …") or the count embedded in the page.
-3. The Instagram Graph API, only if `IG_USER_ID` and `IG_ACCESS_TOKEN` are set (creator and business accounts).
-
-Instagram often blocks requests from cloud servers. If lookups fail after deploying, route steps 1–2 through a scraping proxy:
+**Option A: Instagram Graph API (official, recommended).** Reads any creator or business account, which covers creators with 30K+ followers.
 
 | Variable | What it is |
 |---|---|
-| `FETCH_VIA` | Optional. A proxy URL with `{url}` in it, e.g. `https://api.scraperapi.com/?api_key=KEY&url={url}` |
-| `IG_USER_ID`, `IG_ACCESS_TOKEN` | Optional. Graph API fallback (Meta app with `instagram_basic`, `pages_show_list`) |
+| `IG_USER_ID` | ID of an Instagram professional account you own, linked to a Facebook Page |
+| `IG_ACCESS_TOKEN` | Long-lived token from a Meta app with `instagram_basic` and `pages_show_list` |
 
-Results are cached for 6 hours at Vercel's edge. Test after deploying: `https://<your-site>/api/followers?handle=airtribe.live`
+1. developers.facebook.com → Create app → type "Business".
+2. Switch your Instagram account to Creator or Business and link it to a Facebook Page.
+3. In Graph API Explorer, pick your app, add `instagram_basic` and `pages_show_list`, generate a token, then exchange it for a long-lived one (Access Token Debugger → Extend).
+4. Call `me/accounts?fields=instagram_business_account` in the Explorer. That ID is `IG_USER_ID`.
 
-Prices are never shown until a profile has been read. If Instagram can't be reached, the creator can retry, or enter the count themselves; those rows are marked `self-reported`.
+**Option B: a logged-in session (unofficial).** Set `IG_SESSIONID` to the `sessionid` cookie of a logged-in Instagram account (Chrome → DevTools → Application → Cookies → instagram.com). This also reads personal accounts. It breaks Instagram's terms and the account can get flagged, so use a spare account, not your own.
 
-Note: steps 1–2 read public pages without Meta's API, which Instagram's terms don't allow. Use the Graph API route if that matters.
+Test after deploying: `https://<your-site>/api/followers?handle=natgeo&debug=1` shows what each step got.
+
+Prices are never shown until a profile has been read. If a read fails, the creator can retry or enter the count; those rows are marked `self-reported`.
 
 ## Saving sign-ups to a Google Sheet
 

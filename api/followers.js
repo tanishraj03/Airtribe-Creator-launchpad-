@@ -1,16 +1,11 @@
 // GET /api/followers?handle=<instagram handle>
-// -> 200 { handle, name, followers, avatar, via }
+// -> 200 { handle, name, followers, avatar, via }   ·   add &debug=1 to see what each step got
 //
-// Reads a public Instagram profile's follower count. It tries, in order:
-//   1. Instagram's web profile JSON (the same call instagram.com makes in the browser)
-//   2. The public profile page: the og:description meta tag ("12.4K Followers, …")
-//      and any follower count embedded in the page's JSON
-//   3. The Instagram Graph API (Business Discovery), if IG_USER_ID and IG_ACCESS_TOKEN are set
-//
-// Instagram often refuses requests from cloud/datacenter IPs. If that happens on your host,
-// set FETCH_VIA to a scraping proxy URL template containing {url}, for example
-//   https://api.scraperapi.com/?api_key=YOUR_KEY&url={url}
-// and steps 1–2 are sent through it.
+// Instagram now shows a login wall to every request from a server, so a public read alone returns nothing.
+// Set ONE of these in Vercel → Settings → Environment Variables:
+//   IG_USER_ID + IG_ACCESS_TOKEN   Instagram Graph API (official). Reads creator and business accounts.
+//   IG_SESSIONID                    The sessionid cookie of a logged-in Instagram account (unofficial; use a spare account).
+// Optional: FETCH_VIA, a proxy URL template containing {url}, for the unofficial requests.
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const APP_ID = '936619743392459'; // Instagram web app id, sent by instagram.com itself
@@ -52,7 +47,7 @@ const note = (step, status, extra) => notes.push({ step, status, ...(extra || {}
 // 1. Web profile JSON (desktop web headers, then the mobile app's headers)
 async function fromWebJson(handle) {
   const tries = [
-    ['www', `https://www.instagram.com/api/v1/users/web_profile_info/?username=${handle}`, { 'User-Agent': UA, 'x-ig-app-id': APP_ID, 'X-Requested-With': 'XMLHttpRequest', Referer: `https://www.instagram.com/${handle}/` }],
+    ['www', `https://www.instagram.com/api/v1/users/web_profile_info/?username=${handle}`, { 'User-Agent': UA, 'x-ig-app-id': APP_ID, 'X-Requested-With': 'XMLHttpRequest', Referer: `https://www.instagram.com/${handle}/`, ...(process.env.IG_SESSIONID ? { Cookie: `sessionid=${process.env.IG_SESSIONID}` } : {}) }],
     ['mobile', `https://i.instagram.com/api/v1/users/web_profile_info/?username=${handle}`, { 'User-Agent': MOBILE_UA, 'x-ig-app-id': '567067343352427' }],
   ];
   for (const [name, url, h] of tries) {
@@ -108,27 +103,7 @@ async function fromHtml(handle) {
   return null;
 }
 
-// 3. Jina Reader, a public page-reading service that fetches the profile from its own servers
-async function fromReader(handle) {
-  const headers = { Accept: 'text/plain', 'X-Return-Format': 'html', 'X-With-Generated-Alt': 'false' };
-  if (process.env.JINA_API_KEY) headers.Authorization = 'Bearer ' + process.env.JINA_API_KEY;
-  const r = await fetch(`https://r.jina.ai/https://www.instagram.com/${handle}/`, { headers, signal: AbortSignal.timeout(15000) }).catch((e) => ({ status: 'error:' + e.name }));
-  if (!r.ok) { note('reader', r.status); return null; }
-  const body = await r.text();
-  let out = parseMetaText(handle, body);
-  if (!out) {
-    const fm = body.match(/([\d.,]+\s*[KkMm]?)\s+Followers/);
-    const n = fm ? toNumber(fm[1]) : null;
-    if (Number.isFinite(n)) {
-      const nm = body.match(/Title:\s*(.+?)\s*\(@/) || body.match(/<title>\s*([^<(]+?)\s*\(@/i);
-      out = { handle, name: nm ? decode(nm[1]).trim() : '', followers: n, avatar: '' };
-    }
-  }
-  note('reader', r.status, { parsed: !!out, len: body.length, ...peek(body) });
-  return out ? { ...out, via: 'reader' } : null;
-}
-
-// 4. Graph API (creator and business accounts)
+// 3. Graph API (creator and business accounts)
 async function fromGraph(handle) {
   const { IG_USER_ID, IG_ACCESS_TOKEN, GRAPH_VERSION = 'v23.0' } = process.env;
   if (!IG_USER_ID || !IG_ACCESS_TOKEN) { note('graph', 'not_configured'); return null; }
@@ -150,7 +125,7 @@ export default async function handler(req, res) {
   const debug = req.query && req.query.debug === '1';
   DEBUG = debug;
 
-  for (const step of [fromWebJson, fromHtml, fromGraph, fromReader]) {
+  for (const step of [fromGraph, fromWebJson, fromHtml]) {
     let out = null;
     try { out = await step(handle); } catch (e) { note(step.name, 'threw:' + e.message); }
     if (out && Number.isFinite(out.followers)) {
