@@ -154,7 +154,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 @keyframes wIn{to{opacity:1;transform:none;filter:none}}
 .hero .meta{font-size:14px;color:#EADFFF;opacity:0;animation:wIn .8s 1.2s forwards}
 .hero .go{opacity:0;animation:wIn .8s 1s forwards}
-@media(max-width:900px){.hero h1 br{display:none}}
+@media(max-width:700px){.hero-copy{justify-content:flex-end!important;padding-top:160px!important;padding-bottom:clamp(56px,12svh,120px)!important}.hero h1{font-size:clamp(32px,9.4vw,44px)}}
 </style>
 <section class="hero" aria-labelledby="h-hero">
 <svg class="scene" id="hero-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -168,14 +168,14 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 
 <!-- ============ STORY (pinned) ============ -->
 <style>
-.story{position:relative;height:300vh;background:#3A1770}
-.pin{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;isolation:isolate;
+.story{position:relative;height:300vh;background:#2C1060}
+.pin{position:sticky;top:0;height:100vh;height:100dvh;min-height:0;overflow:hidden;isolation:isolate;
   background:radial-gradient(ellipse 80% 70% at 50% 40%,#7A3BBA 0%,#55228F 45%,#2C1060 100%)}
 .story{--pw:clamp(220px,min(28vw,58vh),720px)}
-.story .pod{position:absolute;top:52%;width:var(--pw);translate:-50% -50%;z-index:-1;transition:left 1.2s cubic-bezier(.6,0,.2,1),transform 1.2s cubic-bezier(.6,0,.2,1),opacity .6s}
+.story .pod{position:absolute;top:52%;width:var(--pw);translate:-50% -50%;z-index:-1;transition:top .9s cubic-bezier(.6,0,.2,1),width .9s,left 1.2s cubic-bezier(.6,0,.2,1),transform 1.2s cubic-bezier(.6,0,.2,1),opacity .6s}
 .story .pod svg{width:100%;height:auto;overflow:visible;animation:hov 8s ease-in-out infinite}
 .beats{position:absolute;inset:0;pointer-events:none}
-.beat{position:absolute;top:50%;width:min(780px,40vw);text-shadow:0 2px 18px rgba(30,8,60,.55);translate:0 -50%;text-align:center;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s}
+.beat{position:absolute;top:50%;transition-property:opacity,transform,filter,top;width:min(780px,40vw);text-shadow:0 2px 18px rgba(30,8,60,.55);translate:0 -50%;text-align:center;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s}
 .beat.on{opacity:1;transform:none;filter:none;pointer-events:auto}
 .beat.l{right:52%;left:auto;text-align:left}.beat.r{left:52%;right:auto;text-align:left}.beat.l,.beat.r{width:min(760px,38vw);max-width:none}.beat.l p,.beat.r p{max-width:none}.beat::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,rgba(24,7,52,.5),rgba(24,7,52,.25) 60%,transparent);pointer-events:none}.beat.c{width:min(1000px,86vw)}.beat.c{left:50%;top:52%;translate:-50% -50%}.beat .mini{width:clamp(180px,36vh,440px);height:auto;overflow:visible;margin:0 auto 18px;animation:hov 7s ease-in-out infinite}
 .beat h2{font-size:clamp(34px,min(4.6vw,8vh),112px);font-weight:600;letter-spacing:-.035em;line-height:1;margin-bottom:20px}
@@ -190,7 +190,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .skip:hover{opacity:1;text-decoration:underline}
 @media(max-width:1000px){.beat.l,.beat.r{left:50%;right:auto;translate:-50% 0;top:53%;text-align:center;width:min(600px,88vw);max-width:none}.beat.c{top:50%}.beat p{margin-inline:auto}.story .pod{top:33%;left:50%!important;width:clamp(210px,36vw,320px)}.beat .big{font-size:clamp(56px,10vw,96px)}}
 @media(max-height:560px){.story .pod{display:none}.beat.l,.beat.r,.beat.c{left:50%!important;right:auto!important;top:50%!important;translate:-50% -50%!important;width:min(640px,88vw)!important;text-align:center}.beat p{margin-inline:auto}.beat .mini{display:none}.beat h2{font-size:clamp(28px,8vh,44px)!important}.beat .big{font-size:clamp(44px,13vh,72px)!important}.prog{bottom:12px}.hero .pod{display:none}}
-@media(max-width:600px){.story .pod{top:32%}.beat.l,.beat.r{top:52%}.win-copy{padding:24px 22px 64px!important}.win.c{width:calc(100% - 64px)!important}.win .arr.side{width:42px!important;height:42px!important;top:auto!important;bottom:14px;translate:none!important}#prev{left:14px!important}#next{right:14px!important}.beat h2{font-size:34px;margin-bottom:14px}.beat p{font-size:17px}.beat .big{font-size:56px}.beat .src{margin-top:10px}}
+@media(max-width:600px){.story .pod{top:29%;width:clamp(180px,50vw,250px)!important}.beat.l,.beat.r{top:47%}.prog{bottom:16px}.win-copy{padding:24px 22px 64px!important}.win.c{width:calc(100% - 64px)!important}.win .arr.side{width:42px!important;height:42px!important;top:auto!important;bottom:14px;translate:none!important}#prev{left:14px!important}#next{right:14px!important}.beat h2{font-size:31px;margin-bottom:12px}.beat p{font-size:16px}.beat .big{font-size:52px}.beat .src{margin-top:8px;font-size:12px}}
 </style>
 <section class="story" id="story" aria-label="Why Creator Launchpad">
 <div class="pin">
@@ -815,8 +815,8 @@ heroPod.addEventListener('pointerup', endDrag); heroPod.addEventListener('pointe
 heroPod.addEventListener('dragstart', (e) => e.preventDefault());
 function fitHeroPod() {
   const h1 = $('h-hero').getBoundingClientRect(), hero = heroPod.parentElement.getBoundingClientRect();
-  const top = 84, room = h1.top - hero.top - top - 14;          // space between the header and the headline
-  const w = Math.max(0, Math.min(room / 1.06, innerWidth < 700 ? innerWidth * 0.5 : innerWidth * 0.26, 400));
+  const top = innerWidth < 700 ? 104 : 84, room = h1.top - hero.top - top - 14;          // space between the header and the headline
+  const w = Math.max(0, Math.min(room / 1.06, innerWidth < 700 ? innerWidth * 0.48 : innerWidth * 0.26, 400));
   heroPod.style.width = w + 'px'; heroPod.style.top = Math.max(top, h1.top - hero.top - w * 1.06 - 12) + 'px';
   heroPod.style.left = innerWidth < 700 ? '50%' : '62%';
   heroPod.style.display = w < 90 ? 'none' : '';
@@ -853,7 +853,23 @@ function inkWidth(el) {
 function pairUp(k) {
   const side = beats[k].dataset.pod;
   const wide = innerWidth > 1000 && innerHeight > 560;
-  beats.forEach((b) => { b.style.left = ''; b.style.right = ''; });
+  beats.forEach((b) => { b.style.left = ''; b.style.right = ''; b.style.top = ''; });
+  sPod.style.top = ''; sPod.style.removeProperty('width');
+  if (!wide && innerHeight > 560 && side !== 'C') {
+    // Phones and tablets: pod above the text, the pair centred between the header and the progress bar
+    const b = beats[k], prog = document.querySelector('.prog').getBoundingClientRect(), pin = b.parentElement.getBoundingClientRect();
+    const topY = 84, botY = prog.top - pin.top - 18, gap = 18;
+    const bh = b.offsetHeight;
+    let pw = Math.min(sPod.offsetWidth || 240, innerWidth * 0.62);
+    let ph = pw * 1.06;
+    if (ph + gap + bh > botY - topY) { ph = Math.max(120, botY - topY - gap - bh); pw = ph / 1.06; }
+    const y0 = topY + Math.max(0, (botY - topY - (ph + gap + bh)) / 2);
+    sPod.style.setProperty('width', pw + 'px', 'important');
+    sPod.style.top = (y0 + ph / 2) + 'px';
+    b.style.top = (y0 + ph + gap) + 'px';
+    sPod.style.left = '50%';
+    return;
+  }
   if (!wide || side === 'C') { sPod.style.left = side === 'C' || !wide ? '50%' : ''; return; }
   if (side === 'L') { sPod.style.left = 'calc(48% - var(--pw) / 2)'; return; } // statement 2 keeps its original layout
   const b = beats[k];
