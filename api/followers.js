@@ -46,16 +46,25 @@ const note = (step, status, extra) => notes.push({ step, status, ...(extra || {}
 
 // 1. Web profile JSON (desktop web headers, then the mobile app's headers)
 async function fromWebJson(handle) {
+  const sid = (process.env.IG_SESSIONID || '').trim().replace(/^sessionid=/, '').replace(/;$/, '');
+  const uid = decodeURIComponent(sid).split(':')[0];
+  const cookie = sid ? { Cookie: `sessionid=${sid}; ds_user_id=${uid}; ig_nrcb=1` } : {};
+  note('session', sid ? 'set' : 'missing', sid ? { length: sid.length, looksValid: /^\d+(%3A|:)/.test(sid) } : {});
   const tries = [
-    ['www', `https://www.instagram.com/api/v1/users/web_profile_info/?username=${handle}`, { 'User-Agent': UA, 'x-ig-app-id': APP_ID, 'X-Requested-With': 'XMLHttpRequest', Referer: `https://www.instagram.com/${handle}/`, ...(process.env.IG_SESSIONID ? { Cookie: `sessionid=${process.env.IG_SESSIONID}` } : {}) }],
-    ['mobile', `https://i.instagram.com/api/v1/users/web_profile_info/?username=${handle}`, { 'User-Agent': MOBILE_UA, 'x-ig-app-id': '567067343352427' }],
+    ['www', `https://www.instagram.com/api/v1/users/web_profile_info/?username=${handle}`, { 'User-Agent': UA, 'x-ig-app-id': APP_ID, 'x-ig-www-claim': '0', 'x-asbd-id': '129477', 'X-Requested-With': 'XMLHttpRequest', Referer: `https://www.instagram.com/${handle}/`, Origin: 'https://www.instagram.com', ...cookie }],
+    ['mobile', `https://i.instagram.com/api/v1/users/web_profile_info/?username=${handle}`, { 'User-Agent': MOBILE_UA, 'x-ig-app-id': '567067343352427', ...cookie }],
   ];
+  if (sid) tries.push(['mobile_info', `https://i.instagram.com/api/v1/users/search/?q=${handle}&count=5`, { 'User-Agent': MOBILE_UA, 'x-ig-app-id': '567067343352427', ...cookie }]);
   for (const [name, url, h] of tries) {
     const r = await get(url, { Accept: 'application/json', 'Accept-Language': 'en-US,en;q=0.9', ...h }).catch((e) => ({ status: 'error:' + e.name }));
-    if (!r.ok) { note('json_' + name, r.status); continue; }
+    if (!r.ok) { const t = r.text ? (await r.text().catch(() => '')).slice(0, 160) : ''; note('json_' + name, r.status, DEBUG ? { body: t } : {}); continue; }
     const j = await r.json().catch(() => null);
-    const u = j && j.data && j.data.user;
-    const n = u && u.edge_followed_by && u.edge_followed_by.count;
+    let u = j && j.data && j.data.user;
+    let n = u && u.edge_followed_by && u.edge_followed_by.count;
+    if (!u && j && Array.isArray(j.users)) {
+      const hit = j.users.find((x) => (x.username || '').toLowerCase() === handle);
+      if (hit && Number.isFinite(hit.follower_count)) { u = { username: hit.username, full_name: hit.full_name, profile_pic_url: hit.profile_pic_url }; n = hit.follower_count; }
+    }
     note('json_' + name, r.status, { parsed: Number.isFinite(n) });
     if (Number.isFinite(n)) {
       return { handle: u.username || handle, name: u.full_name || '', followers: n, avatar: u.profile_pic_url_hd || u.profile_pic_url || '', via: 'web_json_' + name };
