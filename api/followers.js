@@ -58,7 +58,9 @@ async function fromWebJson(handle) {
   for (const [name, url, h] of tries) {
     const r = await get(url, { Accept: 'application/json', 'Accept-Language': 'en-US,en;q=0.9', ...h }).catch((e) => ({ status: 'error:' + e.name }));
     if (!r.ok) { const t = r.text ? (await r.text().catch(() => '')).slice(0, 160) : ''; note('json_' + name, r.status, DEBUG ? { body: t } : {}); continue; }
-    const j = await r.json().catch(() => null);
+    const raw = await r.text().catch(() => '');
+    let j = null; try { j = JSON.parse(raw); } catch (e) { j = null; }
+    if (DEBUG && !(j && (j.data || j.users))) note('json_' + name + '_body', r.status, { body: raw.slice(0, 200) });
     let u = j && j.data && j.data.user;
     let n = u && u.edge_followed_by && u.edge_followed_by.count;
     if (!u && j && Array.isArray(j.users)) {
