@@ -177,7 +177,7 @@ header.top.solid{background:rgba(27,12,62,.72);backdrop-filter:blur(14px)}
 .beats{position:absolute;inset:0;pointer-events:none}
 .beat{position:absolute;top:50%;width:min(780px,40vw);text-shadow:0 2px 18px rgba(30,8,60,.55);translate:0 -50%;text-align:center;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s}
 .beat.on{opacity:1;transform:none;filter:none;pointer-events:auto}
-.beat.l{right:52%;left:auto;text-align:left}.beat.r{left:52%;right:auto;text-align:left}.beat.l,.beat.r{width:fit-content;max-width:min(780px,42vw)}.beat::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,rgba(24,7,52,.5),rgba(24,7,52,.25) 60%,transparent);pointer-events:none}.beat.c{width:min(1000px,86vw)}.beat.c{left:50%;top:52%;translate:-50% -50%}.beat .mini{width:clamp(110px,19vh,260px);height:auto;overflow:visible;margin:0 auto 18px;animation:hov 7s ease-in-out infinite}
+.beat.l{right:52%;left:auto;text-align:left}.beat.r{left:52%;right:auto;text-align:left}.beat.l,.beat.r{width:min(760px,38vw);max-width:none}.beat.l p,.beat.r p{max-width:none}.beat::before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(closest-side,rgba(24,7,52,.5),rgba(24,7,52,.25) 60%,transparent);pointer-events:none}.beat.c{width:min(1000px,86vw)}.beat.c{left:50%;top:52%;translate:-50% -50%}.beat .mini{width:clamp(110px,19vh,260px);height:auto;overflow:visible;margin:0 auto 18px;animation:hov 7s ease-in-out infinite}
 .beat h2{font-size:clamp(34px,min(4.6vw,8vh),112px);font-weight:600;letter-spacing:-.035em;line-height:1;margin-bottom:20px}
 .beat p{font-size:clamp(18px,min(1.7vw,2.6vh),34px);color:#F0E8FF;line-height:1.45;max-width:30ch}.beat.c p{margin-inline:auto}
 .beat .src{margin-top:16px;color:#D8C8F6}
@@ -756,6 +756,27 @@ addEventListener('scroll', () => header.classList.toggle('solid', scrollY > inne
 // ---------- Story: pinned beats ----------
 const story = $('story'), beats = [...document.querySelectorAll('.beat')], segs = [...document.querySelectorAll('#segs b')], sPod = $('story-pod');
 let beatNow = 0;
+// Text and pod sit together as one centred pair, sized to the text's real line width.
+function inkWidth(el) {
+  let L = Infinity, R = -Infinity;
+  el.querySelectorAll('h2, p').forEach((n) => { const rg = document.createRange(); rg.selectNodeContents(n); for (const q of rg.getClientRects()) { if (q.width) { L = Math.min(L, q.left); R = Math.max(R, q.right); } } });
+  return R > L ? R - L : el.getBoundingClientRect().width;
+}
+function pairUp(k) {
+  const side = beats[k].dataset.pod;
+  const wide = innerWidth > 1000 && innerHeight > 560;
+  beats.forEach((b) => { b.style.left = ''; b.style.right = ''; });
+  if (!wide || side === 'C') { sPod.style.left = side === 'C' || !wide ? '50%' : ''; return; }
+  const b = beats[k];
+  const pw = sPod.getBoundingClientRect().width / (parseFloat(getComputedStyle(sPod).scale) || 1);
+  const w = inkWidth(b), gap = Math.max(32, innerWidth * 0.035);
+  const x0 = Math.max(24, (innerWidth - (w + gap + pw)) / 2);
+  if (side === 'R') { b.style.left = x0 + 'px'; b.style.right = 'auto'; sPod.style.left = (x0 + w + gap + pw / 2) + 'px'; }
+  else { sPod.style.left = (x0 + pw / 2) + 'px'; b.style.left = (x0 + pw + gap) + 'px'; b.style.right = 'auto'; }
+}
+addEventListener('resize', () => pairUp(beatNow));
+document.fonts && document.fonts.ready.then(() => pairUp(beatNow));
+
 function onStory() {
   const r = story.getBoundingClientRect();
   const total = r.height - innerHeight;
@@ -765,12 +786,12 @@ function onStory() {
   if (k !== beatNow) {
     beatNow = k;
     beats.forEach((b, i) => b.classList.toggle('on', i === k));
-    sPod.style.left = { R: 'calc(52% + var(--pw) / 2)', L: 'calc(48% - var(--pw) / 2)', C: '50%' }[beats[k].dataset.pod];
+    pairUp(k);
     sPod.style.opacity = k === 3 ? '0' : '1';
     sPod.style.transform = `rotate(${k % 2 ? 8 : -6}deg)`;
   }
 }
-addEventListener('scroll', onStory, { passive: true }); onStory();
+addEventListener('scroll', onStory, { passive: true }); onStory(); pairUp(beatNow);
 
 // ---------- Cockpit ----------
 let stage = 0;
