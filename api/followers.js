@@ -147,7 +147,11 @@ async function fromGraph(handle) {
   const fields = `business_discovery.username(${handle}){username,name,followers_count,profile_picture_url}`;
   const url = `https://graph.facebook.com/${GRAPH_VERSION}/${IG_USER_ID}?fields=${encodeURIComponent(fields)}&access_token=${encodeURIComponent(IG_ACCESS_TOKEN)}`;
   const r = await fetch(url).catch(() => null);
-  if (!r || !r.ok) { note('graph', r ? r.status : 'error'); return null; }
+  if (!r || !r.ok) {
+    const err = r ? (((await r.json().catch(() => null)) || {}).error || {}) : {};
+    note('graph', r ? r.status : 'error', { code: err.code, subcode: err.error_subcode, message: err.message });
+    return null;
+  }
   const bd = ((await r.json().catch(() => null)) || {}).business_discovery;
   note('graph', r.status, { parsed: !!bd });
   if (!bd || !Number.isFinite(bd.followers_count)) return null;
