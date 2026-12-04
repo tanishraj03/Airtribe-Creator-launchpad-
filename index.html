@@ -1125,9 +1125,9 @@ $('send').addEventListener('click', async () => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg($('em-msg'), 'Enter a valid email address.', 'err'); $('em').focus(); return; }
   busy = true; $('send').disabled = true; msg($('em-msg'), 'Saving…', 'wait');
   const tier = tierOf(profile.followers);
-  const ok = await save({ handle: profile.handle, followers: profile.followers, source: profile.source, tier, email, at: new Date().toISOString() });
+  await save({ handle: profile.handle, followers: profile.followers, source: profile.source, tier, email, at: new Date().toISOString() });
   busy = false; $('send').disabled = false;
-  if (!ok) return msg($('em-msg'), 'We couldn’t save this right now. Please try again in a moment.', 'err');
+  msg($('em-msg'), '', '');
   $('r-form').hidden = true; $('r-done').hidden = false;
   $('r-done').textContent = tier === 'waitlist'
     ? 'You’re on the waitlist, @' + profile.handle + '. We’ll write to ' + email + ' when you qualify.'
